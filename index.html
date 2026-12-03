@@ -1,0 +1,1104 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimensionamento de tanque séptico e wetland construído – NBR 17076:2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F2; --panel:#FFFFFF; --ink:#1F2D2B; --muted:#5B6B67; --line:#C9D2CE;
+  --water:#2E7D8C; --water-fill:rgba(46,125,140,.28); --gravel:#B8A47E; --gravel-dark:#8E7B57;
+  --plant:#4F7F3A; --warn:#9A6414; --warn-bg:#FBF1DE; --bad:#A93226; --bad-bg:#F8E3E0;
+  --ok:#2F6B4F; --ok-bg:#E2F0E8; --focus:#2E7D8C; --soil:#B08D68; --ill-wall:#F4C7AE; --ill-roof:#C2664A; --ill-door:#5E9FA0; --ill-glass:#CFE8DA; --ill-sign:#C9665A; --ill-trunk:#8A6545; --ill-leaf:#A9B83A;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A19; --panel:#1C2422; --ink:#E6ECEA; --muted:#9AAAA6; --line:#33403D;
+    --water:#5FB3C2; --water-fill:rgba(95,179,194,.28); --gravel:#8F7F5F; --gravel-dark:#B6A47F;
+    --plant:#7FB06A; --warn:#E0A84A; --warn-bg:#33291A; --bad:#E07062; --bad-bg:#3A2220;
+    --ok:#6BBF94; --ok-bg:#1D3329; --focus:#5FB3C2; --soil:#6B5038; --ill-wall:#B88F7C; --ill-roof:#A0543E; --ill-door:#4F8A8B; --ill-glass:#6E8F80; --ill-sign:#A5534A; --ill-trunk:#6E523A; --ill-leaf:#7F8C2E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141A19; --panel:#1C2422; --ink:#E6ECEA; --muted:#9AAAA6; --line:#33403D;
+  --water:#5FB3C2; --water-fill:rgba(95,179,194,.28); --gravel:#8F7F5F; --gravel-dark:#B6A47F;
+  --plant:#7FB06A; --warn:#E0A84A; --warn-bg:#33291A; --bad:#E07062; --bad-bg:#3A2220;
+  --ok:#6BBF94; --ok-bg:#1D3329; --focus:#5FB3C2; --soil:#6B5038; --ill-wall:#B88F7C; --ill-roof:#A0543E; --ill-door:#4F8A8B; --ill-glass:#6E8F80; --ill-sign:#A5534A; --ill-trunk:#6E523A; --ill-leaf:#7F8C2E;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Barlow","Public Sans",system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:1.9rem;font-weight:700;max-width:28ch}
+h2{font-size:1.25rem;font-weight:600;margin-bottom:.75rem}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:.4rem 0}
+.wrap{max-width:1280px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+header.top{padding:1.25rem 0 1.5rem;border-bottom:2px solid var(--ink);margin-bottom:1.5rem}
+header.top p{color:var(--muted);max-width:70ch}
+.layout{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:1.75rem;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+form{display:flex;flex-direction:column;gap:1.25rem}
+fieldset{border:1px solid var(--line);background:var(--panel);padding:1rem 1rem .5rem;margin:0;border-radius:6px}
+legend{font-family:"Barlow",sans-serif;font-weight:600;font-size:1.05rem;padding:0 .35rem}
+legend .n{display:inline-block;min-width:1.5em;color:var(--water)}
+.field{margin-bottom:.9rem}
+.field label{display:block;font-weight:500;font-size:.92rem}
+.field .hint{display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:.15rem}
+.inrow{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.inrow input[type=number]{width:8.5rem;font:inherit;padding:.4rem .5rem;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink)}
+.inrow .u{color:var(--muted);font-size:.85rem}
+input:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.field.invalid input{border-color:var(--bad)}
+.err{color:var(--bad);font-size:.8rem;margin-top:.2rem;display:none}
+.field.invalid .err{display:block}
+.radios{display:flex;gap:.5rem;margin-top:.3rem}
+.radios label{display:flex;align-items:center;gap:.35rem;border:1px solid var(--line);border-radius:4px;padding:.35rem .7rem;cursor:pointer;font-weight:400;background:var(--paper)}
+.radios input{accent-color:var(--water)}
+.const{font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.6rem;margin:.2rem 0 .8rem}
+.const table{border-collapse:collapse;width:100%}
+.const td,.const th{padding:.15rem .3rem;text-align:left;font-weight:400}
+.const th{font-weight:600;color:var(--ink)}
+section.block{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem;margin-bottom:1.5rem}
+.alerts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+.alert{border-left:4px solid var(--warn);background:var(--warn-bg);padding:.6rem .8rem;border-radius:0 4px 4px 0}
+.alert.bad{border-color:var(--bad);background:var(--bad-bg)}
+.alert.ok{border-color:var(--ok);background:var(--ok-bg)}
+.alert.info{border-color:var(--water);background:transparent;border:1px solid var(--line);border-left:4px solid var(--water)}
+.alert strong{display:block;margin-bottom:.15rem}
+.alert .ref{color:var(--muted);font-size:.8rem}
+.sugg{margin:.4rem 0 0;padding-left:1.1rem}
+.sugg li{margin:.25rem 0}
+.sugg button{font:inherit;font-size:.8rem;margin-left:.4rem;padding:.1rem .55rem;border:1px solid currentColor;background:transparent;color:var(--ink);border-radius:3px;cursor:pointer}
+.sheet{background:var(--panel);border:2px solid var(--ink);border-radius:2px;padding:1rem 1.1rem 0;margin-bottom:1.5rem}
+.sheet h2{margin-bottom:.2rem}
+.sheet .sub{color:var(--muted);font-size:.85rem;margin-bottom:.6rem}
+.drawing{overflow-x:auto}
+.drawing svg{display:block;width:100%;min-width:560px;height:auto}
+.stamp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-top:2px solid var(--ink);margin:1rem -1.1rem 0}
+.stamp div{padding:.5rem .75rem;border-right:1px solid var(--line)}
+.stamp div:last-child{border-right:0}
+.stamp span{display:block;font-size:.75rem;color:var(--muted)}
+.stamp b{font-family:"Barlow",sans-serif;font-size:1.15rem;font-weight:600}
+.veg{border-top:1px solid var(--line);margin:0 -1.1rem;padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.9rem}
+.veg h3{margin:0}
+.veg-np{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem}
+.veg-np b{font-family:"Barlow",sans-serif;font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.veg-np span{color:var(--muted);font-size:.86rem}
+.veg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem 1.5rem}
+.veg-cols>div,.veg-btn{min-width:0}
+.veg-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:720px}
+.veg-fotos figure{margin:0;min-width:0}
+.veg-fotos img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;max-width:100%}
+.veg-fotos figcaption{font-size:.82rem;color:var(--muted);margin-top:.3rem}
+.veg-cols{align-items:start}
+.veg-btn>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;font-family:"Barlow",sans-serif;font-weight:600;font-size:.95rem;padding:.45rem .9rem;border:1px solid var(--water);color:var(--water);background:var(--panel);border-radius:4px;user-select:none}
+.veg-btn>summary::-webkit-details-marker{display:none}
+.veg-btn>summary::after{content:"▾";font-size:.8rem}
+.veg-btn[open]>summary{background:var(--water);color:var(--panel)}
+.veg-btn[open]>summary::after{content:"▴"}
+.veg-btn>summary:hover{filter:brightness(1.08)}
+.veg-btn>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.veg-btn>ul{margin-top:.6rem}
+.veg h4{font-family:"Barlow",sans-serif;font-size:.95rem;font-weight:600;margin:0 0 .35rem}
+.veg ul{margin:0;padding-left:1.1rem;font-size:.88rem;line-height:1.45}
+.veg li{margin:.15rem 0}
+.veg .ref{color:var(--muted);font-size:.76rem;display:block;margin-top:.35rem}
+.pending{color:var(--muted);padding:1.5rem 0;font-style:italic}
+.memo{overflow-x:auto}
+.efic-t{overflow-x:auto;margin-top:.6rem}
+.efic-t table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+.efic-t th,.efic-t td{padding:.5rem .7rem;border:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+.efic-t thead th{font-weight:600;background:var(--panel);border-bottom:2px solid var(--ink)}
+.efic-t td.u{text-align:left;color:var(--muted);white-space:nowrap}
+.efic-t td.eg{font-family:"Barlow",sans-serif;font-weight:700;font-size:1.25rem}
+.memo table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+.memo th,.memo td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.memo th{font-weight:600;border-bottom:2px solid var(--ink)}
+.memo td.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.memo tr.grp td{font-family:"Barlow",sans-serif;font-weight:600;font-size:.95rem;padding-top:.9rem;border-bottom:1px solid var(--ink)}
+.memo .ref{color:var(--muted);font-size:.8rem}
+.tag{font-size:.78rem;padding:.05rem .4rem;border-radius:3px;white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+/* Seção "Conheça o sistema" */
+details.intro{background:var(--panel);border:1px solid var(--line);border-radius:6px;margin-bottom:1.75rem}
+details.intro>summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+details.intro>summary::-webkit-details-marker{display:none}
+details.intro>summary h2{margin:0}
+details.intro>summary .tog{font-size:.85rem;color:var(--water);font-weight:500}
+details.intro>summary .tog::after{content:" ▾"}
+details.intro[open]>summary .tog::after{content:" ▴"}
+details.intro>summary:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.intro-body{padding:0 1.2rem 1.2rem;display:flex;flex-direction:column;gap:1.4rem}
+.intro-body>p{max-width:75ch;color:var(--muted);margin:0}
+.ill{border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.ill svg{display:block;width:100%;height:auto}
+.sub-e{color:var(--muted);font-size:.85rem;margin:-.4rem 0 .8rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:2px solid var(--ink)}
+.kpis div{padding:.5rem .75rem;border-right:1px solid var(--line)}
+.kpis div:last-child{border-right:0}
+.kpis span{display:block;font-size:.75rem;color:var(--muted)}
+.kpis b{font-family:"Barlow",sans-serif;font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.trat{display:flex;flex-direction:column;gap:.7rem}
+.trat h3{font-size:1.1rem}
+.trat-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+@media (max-width:760px){.trat-cols{grid-template-columns:1fr}}
+.trat-box{border:1px solid var(--line);border-top:3px solid var(--water);border-radius:4px;background:var(--paper);padding:.75rem .85rem;min-width:0;display:flex;flex-direction:column;gap:.35rem}
+.trat-box h4{font-family:"Barlow",sans-serif;font-size:1rem;font-weight:600;margin:0}
+.trat-txt{margin:0;font-size:.88rem;line-height:1.5}
+.trat-txt.pend{color:var(--muted);font-style:italic}
+.trat-ref{margin:0;font-size:.76rem;color:var(--muted)}
+.ill .cap{font-size:.8rem;color:var(--muted);margin:.3rem 0 0}
+.flow{list-style:none;margin:0;padding:0;max-width:720px}
+.flow:not(:has(li.on)){display:none}
+.flow li.on{display:block}
+@media (max-width:900px){.flow{grid-template-columns:1fr}}
+.flow li{position:relative;padding-right:2rem!important;display:none;border:1px solid var(--line);border-radius:4px;padding:.65rem .75rem;background:var(--paper);position:relative;min-width:0}
+.flow li.main{border-color:var(--water);border-width:2px}
+.flow li b{display:block;font-family:"Barlow",sans-serif;font-weight:600;font-size:1rem;margin-bottom:.2rem}
+.flow li span{display:block;font-size:.82rem;line-height:1.4}
+.flow li .ref,.part .ref{color:var(--muted);font-size:.76rem;margin-top:.35rem;display:block}
+.flow li .tag-n{display:inline-block;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+.schem-h{font-size:1.1rem;margin:1.4rem 0 .5rem}
+.schem{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5rem 0}
+.schem svg{display:block;width:100%;min-width:640px;height:auto}
+.schem .cap{font-size:.8rem;color:var(--muted);margin:.3rem 0 0}
+.halo{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.layout>*{min-width:0}
+.mk circle{fill:var(--panel);stroke:var(--water);stroke-width:2}
+.mk text{fill:var(--water);font:600 13px "Barlow","Public Sans",sans-serif}
+.mk:hover circle,.mk:focus circle{fill:var(--water)}
+.mk:hover text,.mk:focus text{fill:var(--panel)}
+.mk:focus{outline:none}
+.mk:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.parts{list-style:none;margin:0;padding:0}
+.parts:not(:has(.part.on)){display:none}
+.part{border:2px solid var(--water);border-radius:4px;padding:.75rem .85rem;display:none;flex-direction:column;gap:.3rem;scroll-margin-top:1rem;min-width:0;max-width:720px;position:relative}
+.part.on{display:flex}
+.part-close{position:absolute;top:.45rem;right:.5rem;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.1rem;line-height:1;cursor:pointer;padding:.2rem .35rem;border-radius:3px}
+.part-close:hover{color:var(--ink)}
+.mk.on circle{fill:var(--water)}
+.mk.on text{fill:var(--panel)}
+.part h3{display:flex;align-items:center;gap:.5rem}
+.part h3 .n{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;border:2px solid var(--water);color:var(--water);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.part p{margin:0;font-size:.86rem;line-height:1.45}
+.part .live{font-size:.82rem;background:var(--paper);border:1px dashed var(--line);border-radius:3px;padding:.25rem .45rem;font-variant-numeric:tabular-nums}
+.part .live b{font-weight:600}
+footer{color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}
+footer p{max-width:90ch}
+/* SVG */
+.s-line{stroke:var(--ink);fill:none;stroke-width:1.5}
+.s-thin{stroke:var(--ink);fill:none;stroke-width:.8}
+.s-dim{stroke:var(--muted);stroke-width:.9;fill:none}
+.s-txt{fill:var(--ink);font:12px "Public Sans",system-ui,sans-serif}
+.s-txt-m{fill:var(--muted);font:11px "Public Sans",system-ui,sans-serif}
+.s-txt-b{fill:var(--ink);font:600 12.5px "Barlow","Public Sans",sans-serif}
+.s-water{stroke:var(--water);stroke-width:1.4;stroke-dasharray:6 4;fill:none}
+.s-arrow{stroke:var(--water);stroke-width:2;fill:none}
+.s-arrow-h{fill:var(--water)}
+.s-plant{stroke:var(--plant);stroke-width:1.4;fill:none;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.sheet svg{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>Dimensionamento de tanque séptico e wetland construído de fluxo horizontal subsuperficial</h1>
+  <p>Ferramenta de cálculo para escolas em áreas não atendidas por rede coletora de esgoto, com base na ABNT NBR 17076:2024 e em von Sperling e Sezerino (2018). Os resultados são atualizados à medida que os dados são preenchidos.</p>
+</header>
+
+<details class="intro" id="sistema" open>
+<summary><h2>Conheça o sistema</h2><span class="tog">mostrar ou ocultar</span></summary>
+<div class="intro-body">
+<p>Os wetlands construídos são tratamentos de esgoto do tipo SBN (soluções baseadas na natureza) ideais para atender sistemas coletivos de pequeno porte em locais isolados, compondo uma estação em conjunto com tratamento primário.</p>
+<div class="ill"><svg viewBox="0 44 960 246" role="img" aria-label="Ilustração do sistema: o esgoto da escola rural segue por tubulação enterrada até o tanque séptico e depois para o wetland construído">
+<defs>
+ <pattern id="lSoil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--soil)" opacity=".55"/><path d="M2 4l3 1M9 10l3 1M8 3l2-1" stroke="var(--soil)" stroke-width="1.2"/></pattern>
+ <pattern id="lConc" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><circle cx="3" cy="4" r=".9" fill="var(--muted)"/><circle cx="9" cy="9" r="1.2" fill="var(--muted)"/></pattern>
+ <pattern id="lGravel" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><ellipse cx="3.2" cy="3.4" rx="2.6" ry="2.1" fill="var(--panel)" stroke="var(--muted)" stroke-width=".8"/><ellipse cx="9" cy="8.6" rx="2.4" ry="2.8" fill="var(--panel)" stroke="var(--muted)" stroke-width=".8"/></pattern>
+</defs>
+<rect x="0" y="190" width="960" height="100" fill="url(#lSoil)"/>
+<line x1="0" y1="190" x2="960" y2="190" stroke="var(--plant)" stroke-width="4"/>
+<rect x="19.3" y="155.8" width="5.4" height="34.2" fill="var(--ill-trunk)"/><circle cx="22" cy="143.2" r="18.0" fill="var(--ill-leaf)"/><circle cx="9.4" cy="154.0" r="12.6" fill="var(--ill-leaf)"/><circle cx="34.6" cy="152.2" r="13.5" fill="var(--ill-leaf)"/><rect x="289.0" y="152.0" width="6.0" height="38.0" fill="var(--ill-trunk)"/><circle cx="292" cy="138.0" r="20.0" fill="var(--ill-leaf)"/><circle cx="278.0" cy="150.0" r="14.0" fill="var(--ill-leaf)"/><circle cx="306.0" cy="148.0" r="15.0" fill="var(--ill-leaf)"/><rect x="497.6" y="159.6" width="4.800000000000001" height="30.400000000000002" fill="var(--ill-trunk)"/><circle cx="500" cy="148.4" r="16.0" fill="var(--ill-leaf)"/><circle cx="488.8" cy="158.0" r="11.200000000000001" fill="var(--ill-leaf)"/><circle cx="511.2" cy="156.4" r="12.0" fill="var(--ill-leaf)"/><rect x="932.15" y="153.9" width="5.699999999999999" height="36.1" fill="var(--ill-trunk)"/><circle cx="935" cy="140.6" r="19.0" fill="var(--ill-leaf)"/><circle cx="921.7" cy="152.0" r="13.299999999999999" fill="var(--ill-leaf)"/><circle cx="948.3" cy="150.1" r="14.25" fill="var(--ill-leaf)"/>
+<rect x="62" y="108" width="176" height="82" fill="var(--ill-wall)"/>
+<polygon points="46,112 150,58 254,112 244,118 150,70 56,118" fill="var(--ill-roof)"/>
+<polygon points="56,118 150,70 244,118 238,118 150,76 62,118" fill="var(--ill-wall)"/>
+<rect x="100" y="88" width="100" height="18" rx="2" fill="var(--ill-sign)"/>
+<text x="150" y="101.5" text-anchor="middle" fill="var(--panel)" style="font:600 12px 'Barlow','Public Sans',sans-serif">Escola Rural</text>
+<rect x="130" y="136" width="40" height="50" fill="var(--panel)"/><rect x="133" y="139" width="34" height="47" fill="var(--ill-door)"/><line x1="150" y1="139" x2="150" y2="186" stroke="var(--panel)" stroke-width="1"/>
+<rect x="124" y="186" width="52" height="4" fill="var(--panel)"/>
+<rect x="76" y="132" width="34" height="38" fill="var(--panel)"/><rect x="79" y="135" width="28" height="32" fill="var(--ill-glass)"/><path d="M93 135V167M79 151H107" stroke="var(--panel)" stroke-width="2"/>
+<rect x="190" y="132" width="34" height="38" fill="var(--panel)"/><rect x="193" y="135" width="28" height="32" fill="var(--ill-glass)"/><path d="M207 135V167M193 151H221" stroke="var(--panel)" stroke-width="2"/>
+<polyline points="232,186 232,206 340,206" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/><polyline points="232,186 232,206 340,206" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="326" y="194" width="148" height="82" fill="url(#lConc)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="334" y="204" width="132" height="64" fill="var(--panel)"/>
+<rect x="334" y="212" width="132" height="56" fill="var(--water-fill)"/>
+<rect x="334" y="212" width="132" height="6" fill="var(--gravel)" opacity=".5"/>
+<path d="M334 252 q33 -5 66 0 t66 0 V268 H334z" fill="var(--gravel-dark)" opacity=".45"/>
+<rect x="344" y="200" width="6" height="34" fill="var(--muted)" stroke="var(--ink)" stroke-width=".8"/>
+<rect x="450" y="200" width="6" height="40" fill="var(--muted)" stroke="var(--ink)" stroke-width=".8"/>
+<rect x="352" y="188" width="26" height="6" fill="var(--ink)"/><rect x="422" y="188" width="26" height="6" fill="var(--ink)"/>
+<polyline points="456,213 548,213" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/><polyline points="456,213 548,213" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linejoin="round"/>
+<polygon points="532,182 548,182 548,252 852,262 852,182 868,182 868,276 532,266" fill="url(#lConc)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="548" y="182" width="304" height="16" fill="var(--panel)"/>
+<polygon points="548,198 852,198 852,262 548,252" fill="url(#lGravel)"/>
+<polygon points="548,206 852,206 852,262 548,252" fill="var(--water-fill)"/>
+<line class="s-water" x1="548" y1="206" x2="852" y2="206"/>
+<path d="M560 198 q6 -21.0 12 -35.699999999999996 M560 198 q2 -25.2 3 -42 M560 198 q-4 -23.1 -10 -37.800000000000004 M560 198 q-8 -14.7 -15 -23.1" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M560 198 q-2 12 -6 22 M560 198 q1 14 0 26 M560 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><line x1="561" y1="198" x2="561" y2="146" stroke="var(--plant)" stroke-width="1.4"/><rect x="559" y="147" width="5" height="11" rx="2.5" fill="var(--gravel-dark)"/><path d="M586 198 q-6 -24.5 -12 -41.65 M586 198 q-2 -29.4 -3 -49 M586 198 q4 -26.950000000000003 10 -44.1 M586 198 q8 -17.15 15 -26.950000000000003" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M586 198 q-2 12 -6 22 M586 198 q1 14 0 26 M586 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M612 198 q6 -28.0 12 -47.6 M612 198 q2 -33.6 3 -56 M612 198 q-4 -30.800000000000004 -10 -50.4 M612 198 q-8 -19.599999999999998 -15 -30.800000000000004" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M612 198 q-2 12 -6 22 M612 198 q1 14 0 26 M612 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M638 198 q-6 -22.5 -12 -38.25 M638 198 q-2 -27.0 -3 -45 M638 198 q4 -24.750000000000004 10 -40.5 M638 198 q8 -15.749999999999998 15 -24.750000000000004" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M638 198 q-2 12 -6 22 M638 198 q1 14 0 26 M638 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><line x1="639" y1="198" x2="639" y2="143" stroke="var(--plant)" stroke-width="1.4"/><rect x="637" y="144" width="5" height="11" rx="2.5" fill="var(--gravel-dark)"/><path d="M664 198 q6 -26.0 12 -44.199999999999996 M664 198 q2 -31.2 3 -52 M664 198 q-4 -28.6 -10 -46.800000000000004 M664 198 q-8 -18.2 -15 -28.6" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M664 198 q-2 12 -6 22 M664 198 q1 14 0 26 M664 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M690 198 q-6 -29.5 -12 -50.15 M690 198 q-2 -35.4 -3 -59 M690 198 q4 -32.45 10 -53.1 M690 198 q8 -20.65 15 -32.45" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M690 198 q-2 12 -6 22 M690 198 q1 14 0 26 M690 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M716 198 q6 -24.0 12 -40.8 M716 198 q2 -28.799999999999997 3 -48 M716 198 q-4 -26.400000000000002 -10 -43.2 M716 198 q-8 -16.799999999999997 -15 -26.400000000000002" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M716 198 q-2 12 -6 22 M716 198 q1 14 0 26 M716 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><line x1="717" y1="198" x2="717" y2="140" stroke="var(--plant)" stroke-width="1.4"/><rect x="715" y="141" width="5" height="11" rx="2.5" fill="var(--gravel-dark)"/><path d="M742 198 q-6 -27.5 -12 -46.75 M742 198 q-2 -33.0 -3 -55 M742 198 q4 -30.250000000000004 10 -49.5 M742 198 q8 -19.25 15 -30.250000000000004" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M742 198 q-2 12 -6 22 M742 198 q1 14 0 26 M742 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M768 198 q6 -22.0 12 -37.4 M768 198 q2 -26.4 3 -44 M768 198 q-4 -24.200000000000003 -10 -39.6 M768 198 q-8 -15.399999999999999 -15 -24.200000000000003" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M768 198 q-2 12 -6 22 M768 198 q1 14 0 26 M768 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><path d="M794 198 q-6 -25.5 -12 -43.35 M794 198 q-2 -30.599999999999998 -3 -51 M794 198 q4 -28.05 10 -45.9 M794 198 q8 -17.849999999999998 15 -28.05" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M794 198 q-2 12 -6 22 M794 198 q1 14 0 26 M794 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/><line x1="795" y1="198" x2="795" y2="137" stroke="var(--plant)" stroke-width="1.4"/><rect x="793" y="138" width="5" height="11" rx="2.5" fill="var(--gravel-dark)"/><path d="M820 198 q6 -29.0 12 -49.3 M820 198 q2 -34.8 3 -58 M820 198 q-4 -31.900000000000002 -10 -52.2 M820 198 q-8 -20.299999999999997 -15 -31.900000000000002" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M820 198 q-2 12 -6 22 M820 198 q1 14 0 26 M820 198 q2 12 6 20" stroke="var(--gravel-dark)" stroke-width="1" fill="none"/>
+<polyline points="840,258 880,258" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/><polyline points="840,258 880,258" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linejoin="round"/>
+<rect x="878" y="186" width="34" height="80" fill="url(#lConc)" stroke="var(--ink)" stroke-width="1.2"/>
+<rect x="884" y="192" width="22" height="68" fill="var(--panel)"/>
+<line x1="890" y1="256" x2="902" y2="208" stroke="var(--ink)" stroke-width="4"/>
+<polyline points="906,254 948,254" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"/><polyline points="906,254 948,254" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="ill-flow"><path d="M268 214h28" class="s-arrow"/><polygon class="s-arrow-h" points="302,214 292,209 292,219"/><path d="M490 221h24" class="s-arrow"/><polygon class="s-arrow-h" points="520,221 510,216 510,226"/><path d="M660 236h40" class="s-arrow"/><polygon class="s-arrow-h" points="706,236.5 696,231 696,242"/></g>
+<a class="mk mk-etapa" href="#etapa-a" aria-label="Etapa A"><circle cx="36" cy="92" r="13"/><text x="36" y="96.5" text-anchor="middle">A</text></a><a class="mk mk-etapa" href="#etapa-b" aria-label="Etapa B"><circle cx="400" cy="176" r="13"/><text x="400" y="180.5" text-anchor="middle">B</text></a><a class="mk mk-etapa" href="#etapa-c" aria-label="Etapa C"><circle cx="538" cy="164" r="13"/><text x="538" y="168.5" text-anchor="middle">C</text></a><a class="mk mk-etapa" href="#etapa-d" aria-label="Etapa D"><circle cx="934" cy="232" r="13"/><text x="934" y="236.5" text-anchor="middle">D</text></a>
+<text class="s-txt-m" x="950" y="60" text-anchor="end" font-style="italic">Esquema ilustrativo, sem escala</text>
+</svg><p class="cap">Clique nas letras para ver cada etapa do sistema.</p></div>
+<ol class="flow" aria-label="Etapas do sistema de tratamento">
+<li id="etapa-a"><button type="button" class="part-close" aria-label="Fechar">×</button><span class="tag-n">Origem</span><b>Esgoto da escola</b><span>Banheiros, cozinha e pias. A vazão é estimada pela contribuição diária por pessoa.</span><span class="ref">NBR 17076:2024, 5.11 e Tabela 1</span></li>
+<li id="etapa-b"><button type="button" class="part-close" aria-label="Fechar">×</button><span class="tag-n">Tratamento primário</span><b>Tanque séptico</b><span>Unidade de fluxo horizontal que trata o esgoto por sedimentação, flotação e digestão, retendo sólidos sedimentáveis e materiais flutuantes.</span><span class="ref">NBR 17076:2024, A.1 e 4.5.2</span></li>
+<li class="main" id="etapa-c"><button type="button" class="part-close" aria-label="Fechar">×</button><span class="tag-n">Tratamento complementar</span><b>Wetland construído</b><span>Também conhecidos como filtros plantados com macrófitas, são sistemas de engenharia que aproveitam processos naturais envolvendo a vegetação, o meio filtrante e os microrganismos associados a eles para tratar águas residuárias. Esses sistemas buscam reproduzir os mecanismos de depuração que ocorrem nas zonas úmidas naturais (tradução literal do termo wetland), mas em um ambiente controlado (Walzburiech; Schroeder; Sezerino, 2019).</span><span class="ref">NBR 17076:2024, 3.57 e H.1; von Sperling e Sezerino (2018), item 2.2</span></li>
+<li id="etapa-d"><button type="button" class="part-close" aria-label="Fechar">×</button><span class="tag-n">Destino</span><b>Disposição final</b><span>Sumidouro, infiltração no solo, corpo receptor, evapotranspiração ou reúso, conforme a legislação. Não é dimensionada nesta ferramenta.</span><span class="ref">NBR 17076:2024, 4.5.5</span></li>
+</ol>
+<section class="trat" aria-labelledby="trat-h">
+<h3 id="trat-h">Como acontece o tratamento no wetland</h3>
+<div class="trat-cols">
+<div class="trat-box" id="trat-meio"><h4>Meio filtrante</h4><p class="trat-txt">Sustenta as macrófitas, filtra o efluente, atua como suporte para o desenvolvimento do biofilme bacteriano e favorece o processo de adsorção de parte dos poluentes sobre seus grãos.</p></div>
+<div class="trat-box" id="trat-macro"><h4>Macrófitas</h4><p class="trat-txt">São responsáveis pela aeração da rizosfera, o aumento da área disponível para a fixação de microrganismos nas raízes, a manutenção de condições favoráveis à filtração e a remoção de nutrientes, absorvidos pelas plantas para o seu crescimento.</p></div>
+<div class="trat-box" id="trat-micro"><h4>Microrganismos</h4><p class="trat-txt">Os microrganismos estão aderidos ao material filtrante e à rizosfera, formando uma camada volumosa e espessa, chamada de biofilme. Eles se alimentam da matéria orgânica, causando a redução da DBO.</p></div>
+</div>
+<p class="trat-ref">Adaptado de Walzburiech, Schroeder e Sezerino (2019).</p>
+</section>
+<h3 class="schem-h">Composição do wetland de fluxo horizontal</h3>
+<div class="schem"><svg viewBox="0 0 960 400" role="img" aria-label="Corte longitudinal esquemático do wetland construído de escoamento horizontal subsuperficial, com as partes numeradas de 1 a 13">
+<defs>
+ <pattern id="iGravel" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><ellipse cx="3.2" cy="3.4" rx="2.6" ry="2.1" fill="var(--panel)" stroke="var(--muted)" stroke-width=".8"/><ellipse cx="9" cy="8.6" rx="2.4" ry="2.8" fill="var(--panel)" stroke="var(--muted)" stroke-width=".8"/><circle cx="9.5" cy="2.5" r="1.3" fill="var(--muted)"/><circle cx="2.8" cy="9.5" r="1.1" fill="var(--muted)"/></pattern>
+ <pattern id="iCoarse" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="var(--line)"/><ellipse cx="5" cy="5" rx="4.4" ry="3.8" fill="var(--panel)" stroke="var(--muted)"/><ellipse cx="13.5" cy="13" rx="4" ry="4.6" fill="var(--panel)" stroke="var(--muted)"/></pattern>
+ <pattern id="iConc" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><circle cx="3" cy="4" r=".9" fill="var(--muted)"/><circle cx="9" cy="9" r="1.2" fill="var(--muted)"/><path d="M7 2l1.5 1.5" stroke="var(--muted)" stroke-width=".8"/></pattern>
+ <pattern id="iSoil" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--soil)" opacity=".55"/><path d="M2 4l3 1M9 10l3 1M8 3l2-1" stroke="var(--soil)" stroke-width="1.2"/></pattern>
+</defs>
+<rect x="24" y="112" width="862" height="288" fill="url(#iSoil)"/>
+<line x1="24" y1="112" x2="886" y2="112" stroke="var(--soil)" stroke-width="2"/>
+<polygon points="150,96 164,96 164,300 716,320 716,96 730,96 730,334 150,314" fill="url(#iConc)" stroke="var(--ink)" stroke-width="1.3"/>
+<rect x="164" y="96" width="552" height="44" fill="var(--panel)"/>
+<polygon points="164,140 716,140 716,320 164,300" fill="url(#iGravel)"/>
+<polygon points="164,140 226,140 226,302.2 164,300" fill="url(#iCoarse)"/>
+<polygon points="654,140 716,140 716,320 654,317.8" fill="url(#iCoarse)"/>
+<polygon points="164,158 716,158 716,320 164,300" fill="var(--water-fill)"/>
+<line class="s-water" x1="164" y1="158" x2="716" y2="158"/>
+<polyline points="166,98 166,298 714,318 714,98" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="7 3"/>
+<line class="s-thin" x1="226" y1="140" x2="226" y2="302.2" stroke-dasharray="3 3"/>
+<line class="s-thin" x1="654" y1="140" x2="654" y2="317.8" stroke-dasharray="3 3"/>
+<path d="M200 140 q-3 30.0 -11 60.0 M200 140 q1 36.0 0 63.0 M200 140 q4 30.0 11 54.0 M199 164.0 l-8 15.0 M201 170.0 l8 12.0 M194 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M238 140 q-3 30.0 -11 60.0 M238 140 q1 36.0 0 63.0 M238 140 q4 30.0 11 54.0 M237 164.0 l-8 15.0 M239 170.0 l8 12.0 M232 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M276 140 q-3 30.0 -11 60.0 M276 140 q1 36.0 0 63.0 M276 140 q4 30.0 11 54.0 M275 164.0 l-8 15.0 M277 170.0 l8 12.0 M270 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M314 140 q-3 30.0 -11 60.0 M314 140 q1 36.0 0 63.0 M314 140 q4 30.0 11 54.0 M313 164.0 l-8 15.0 M315 170.0 l8 12.0 M308 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M352 140 q-3 30.0 -11 60.0 M352 140 q1 36.0 0 63.0 M352 140 q4 30.0 11 54.0 M351 164.0 l-8 15.0 M353 170.0 l8 12.0 M346 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M390 140 q-3 30.0 -11 60.0 M390 140 q1 36.0 0 63.0 M390 140 q4 30.0 11 54.0 M389 164.0 l-8 15.0 M391 170.0 l8 12.0 M384 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M428 140 q-3 30.0 -11 60.0 M428 140 q1 36.0 0 63.0 M428 140 q4 30.0 11 54.0 M427 164.0 l-8 15.0 M429 170.0 l8 12.0 M422 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M466 140 q-3 30.0 -11 60.0 M466 140 q1 36.0 0 63.0 M466 140 q4 30.0 11 54.0 M465 164.0 l-8 15.0 M467 170.0 l8 12.0 M460 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M504 140 q-3 30.0 -11 60.0 M504 140 q1 36.0 0 63.0 M504 140 q4 30.0 11 54.0 M503 164.0 l-8 15.0 M505 170.0 l8 12.0 M498 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M542 140 q-3 30.0 -11 60.0 M542 140 q1 36.0 0 63.0 M542 140 q4 30.0 11 54.0 M541 164.0 l-8 15.0 M543 170.0 l8 12.0 M536 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M580 140 q-3 30.0 -11 60.0 M580 140 q1 36.0 0 63.0 M580 140 q4 30.0 11 54.0 M579 164.0 l-8 15.0 M581 170.0 l8 12.0 M574 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M618 140 q-3 30.0 -11 60.0 M618 140 q1 36.0 0 63.0 M618 140 q4 30.0 11 54.0 M617 164.0 l-8 15.0 M619 170.0 l8 12.0 M612 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M656 140 q-3 30.0 -11 60.0 M656 140 q1 36.0 0 63.0 M656 140 q4 30.0 11 54.0 M655 164.0 l-8 15.0 M657 170.0 l8 12.0 M650 188.0 l-5 9.0" stroke="var(--gravel-dark)" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M200 140 q10 -39.0 20 -66.3 M200 140 q3 -46.8 5 -78.0 M200 140 q-6 -42.9 -15 -70.2 M200 140 q-12 -27.3 -24 -46.8 M200 140 q14 -23.4 26 -39.0 M200 140 q-2 -54.6 -8 -74.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="202" y1="140" x2="202" y2="46" stroke="var(--plant)" stroke-width="1.6"/><rect x="199.5" y="48" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M238 140 q-10 -49.0 -20 -83.3 M238 140 q-3 -58.8 -5 -98.0 M238 140 q6 -53.9 15 -88.2 M238 140 q12 -34.3 24 -58.8 M238 140 q-14 -29.4 -26 -49.0 M238 140 q2 -68.6 8 -93.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M276 140 q10 -59.0 20 -100.3 M276 140 q3 -70.8 5 -118.0 M276 140 q-6 -64.9 -15 -106.2 M276 140 q-12 -41.3 -24 -70.8 M276 140 q14 -35.4 26 -59.0 M276 140 q-2 -82.6 -8 -112.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="278" y1="140" x2="278" y2="6" stroke="var(--plant)" stroke-width="1.6"/><rect x="275.5" y="8" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M314 140 q-10 -44.0 -20 -74.8 M314 140 q-3 -52.8 -5 -88.0 M314 140 q6 -48.4 15 -79.2 M314 140 q12 -30.8 24 -52.8 M314 140 q-14 -26.4 -26 -44.0 M314 140 q2 -61.6 8 -83.6" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M352 140 q10 -54.0 20 -91.8 M352 140 q3 -64.8 5 -108.0 M352 140 q-6 -59.4 -15 -97.2 M352 140 q-12 -37.8 -24 -64.8 M352 140 q14 -32.4 26 -54.0 M352 140 q-2 -75.6 -8 -102.6" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="354" y1="140" x2="354" y2="16" stroke="var(--plant)" stroke-width="1.6"/><rect x="351.5" y="18" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M390 140 q-10 -39.0 -20 -66.3 M390 140 q-3 -46.8 -5 -78.0 M390 140 q6 -42.9 15 -70.2 M390 140 q12 -27.3 24 -46.8 M390 140 q-14 -23.4 -26 -39.0 M390 140 q2 -54.6 8 -74.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M428 140 q10 -49.0 20 -83.3 M428 140 q3 -58.8 5 -98.0 M428 140 q-6 -53.9 -15 -88.2 M428 140 q-12 -34.3 -24 -58.8 M428 140 q14 -29.4 26 -49.0 M428 140 q-2 -68.6 -8 -93.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="430" y1="140" x2="430" y2="26" stroke="var(--plant)" stroke-width="1.6"/><rect x="427.5" y="28" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M466 140 q-10 -59.0 -20 -100.3 M466 140 q-3 -70.8 -5 -118.0 M466 140 q6 -64.9 15 -106.2 M466 140 q12 -41.3 24 -70.8 M466 140 q-14 -35.4 -26 -59.0 M466 140 q2 -82.6 8 -112.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M504 140 q10 -44.0 20 -74.8 M504 140 q3 -52.8 5 -88.0 M504 140 q-6 -48.4 -15 -79.2 M504 140 q-12 -30.8 -24 -52.8 M504 140 q14 -26.4 26 -44.0 M504 140 q-2 -61.6 -8 -83.6" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="506" y1="140" x2="506" y2="36" stroke="var(--plant)" stroke-width="1.6"/><rect x="503.5" y="38" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M542 140 q-10 -54.0 -20 -91.8 M542 140 q-3 -64.8 -5 -108.0 M542 140 q6 -59.4 15 -97.2 M542 140 q12 -37.8 24 -64.8 M542 140 q-14 -32.4 -26 -54.0 M542 140 q2 -75.6 8 -102.6" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M580 140 q10 -39.0 20 -66.3 M580 140 q3 -46.8 5 -78.0 M580 140 q-6 -42.9 -15 -70.2 M580 140 q-12 -27.3 -24 -46.8 M580 140 q14 -23.4 26 -39.0 M580 140 q-2 -54.6 -8 -74.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="582" y1="140" x2="582" y2="46" stroke="var(--plant)" stroke-width="1.6"/><rect x="579.5" y="48" width="6" height="16" rx="3" fill="var(--gravel-dark)"/><path d="M618 140 q-10 -49.0 -20 -83.3 M618 140 q-3 -58.8 -5 -98.0 M618 140 q6 -53.9 15 -88.2 M618 140 q12 -34.3 24 -58.8 M618 140 q-14 -29.4 -26 -49.0 M618 140 q2 -68.6 8 -93.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M656 140 q10 -59.0 20 -100.3 M656 140 q3 -70.8 5 -118.0 M656 140 q-6 -64.9 -15 -106.2 M656 140 q-12 -41.3 -24 -70.8 M656 140 q14 -35.4 26 -59.0 M656 140 q-2 -82.6 -8 -112.1" stroke="var(--plant)" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="658" y1="140" x2="658" y2="6" stroke="var(--plant)" stroke-width="1.6"/><rect x="655.5" y="8" width="6" height="16" rx="3" fill="var(--gravel-dark)"/>
+<line class="s-arrow" x1="306" y1="250" x2="344" y2="252"/><polygon class="s-arrow-h" points="352,252 342,246 342,258"/><line class="s-arrow" x1="426" y1="256" x2="464" y2="258"/><polygon class="s-arrow-h" points="472,258 462,252 462,264"/><line class="s-arrow" x1="546" y1="262" x2="584" y2="264"/><polygon class="s-arrow-h" points="592,264 582,258 582,270"/>
+<text class="s-txt-m halo" x="450" y="282" text-anchor="middle">escoamento horizontal pelo meio saturado</text>
+<rect x="70" y="86" width="44" height="89.0" fill="url(#iConc)" stroke="var(--ink)" stroke-width="1.3"/>
+<rect x="77" y="93" width="30" height="75.0" fill="var(--panel)" stroke="var(--ink)" stroke-width=".8"/>
+<rect x="67" y="80" width="50" height="6" fill="var(--water)"/>
+<line x1="24" y1="149.0" x2="206" y2="149.0" stroke="var(--ink)" stroke-width="8"/>
+<line x1="24" y1="149.0" x2="206" y2="149.0" stroke="var(--muted)" stroke-width="4.5"/>
+<polygon points="82,141.0 102,157.0 102,141.0 82,157.0" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.4"/>
+<line x1="92" y1="149.0" x2="92" y2="131.0" stroke="var(--ink)" stroke-width="1.6"/>
+<line x1="84" y1="131.0" x2="100" y2="131.0" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="206" cy="149.0" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<text class="s-txt-m" x="20" y="52">efluente do</text><text class="s-txt-m" x="20" y="66">tanque séptico</text>
+<circle cx="688" cy="308" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.6"/>
+<line x1="688" y1="301" x2="688" y2="70" stroke="var(--ink)" stroke-width="5"/>
+<line x1="688" y1="301" x2="688" y2="70" stroke="var(--panel)" stroke-width="2"/>
+<rect x="682" y="65" width="12" height="6" fill="var(--ink)"/>
+<line x1="695" y1="308" x2="764" y2="308" stroke="var(--ink)" stroke-width="7"/>
+<line x1="695" y1="308" x2="764" y2="308" stroke="var(--muted)" stroke-width="3.5"/>
+<rect x="744" y="84" width="82" height="254" fill="url(#iConc)" stroke="var(--ink)" stroke-width="1.3"/>
+<rect x="753" y="92" width="64" height="237" fill="var(--panel)" stroke="var(--ink)" stroke-width=".8"/>
+<rect x="753" y="310" width="64" height="19" fill="var(--water-fill)"/>
+<rect x="741" y="78" width="88" height="6" fill="var(--water)"/>
+<line x1="764" y1="308" x2="812" y2="250" stroke="var(--muted)" stroke-width="4" stroke-dasharray="4 3" opacity=".7"/>
+<line x1="764" y1="308" x2="802" y2="158" stroke="var(--ink)" stroke-width="7"/>
+<line x1="764" y1="308" x2="802" y2="158" stroke="var(--muted)" stroke-width="3.5"/>
+<circle cx="764" cy="308" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+<path d="M805 160 q5 4 4 16" class="s-arrow"/><polygon class="s-arrow-h" points="809,182 804,173 814,173"/>
+<line class="s-dim" x1="716" y1="158" x2="808" y2="158" stroke-dasharray="2 3"/>
+<line x1="817" y1="322" x2="886" y2="322" stroke="var(--ink)" stroke-width="7"/>
+<line x1="817" y1="322" x2="886" y2="322" stroke="var(--muted)" stroke-width="3.5"/>
+<line class="s-arrow" x1="888" y1="322" x2="910" y2="322"/><polygon class="s-arrow-h" points="920,322 908,316 908,328"/>
+<text class="s-txt-m halo" x="838" y="350">disposição final</text>
+<text class="s-txt-m halo" x="450" y="354" text-anchor="middle">fundo com declividade i em direção à saída</text>
+<a class="mk" href="#parte-1" aria-label="Parte 1"><circle cx="44" cy="196" r="13"/><text x="44" y="200.5" text-anchor="middle">1</text></a><a class="mk" href="#parte-2" aria-label="Parte 2"><circle cx="195" cy="250" r="13"/><text x="195" y="254.5" text-anchor="middle">2</text></a><a class="mk" href="#parte-3" aria-label="Parte 3"><circle cx="450" cy="230" r="13"/><text x="450" y="234.5" text-anchor="middle">3</text></a><a class="mk" href="#parte-4" aria-label="Parte 4"><circle cx="640" cy="158" r="13"/><text x="640" y="162.5" text-anchor="middle">4</text></a><a class="mk" href="#parte-5" aria-label="Parte 5"><circle cx="330" cy="40" r="13"/><text x="330" y="44.5" text-anchor="middle">5</text></a><a class="mk" href="#parte-6" aria-label="Parte 6"><circle cx="670" cy="250" r="13"/><text x="670" y="254.5" text-anchor="middle">6</text></a>
+<a class="mk" href="#parte-7" aria-label="Parte 7"><circle cx="688" cy="348" r="13"/><text x="688" y="352.5" text-anchor="middle">7</text></a><a class="mk" href="#parte-8" aria-label="Parte 8"><circle cx="662" cy="68" r="13"/><text x="662" y="72.5" text-anchor="middle">8</text></a><a class="mk" href="#parte-9" aria-label="Parte 9"><circle cx="785" cy="60" r="13"/><text x="785" y="64.5" text-anchor="middle">9</text></a><a class="mk" href="#parte-10" aria-label="Parte 10"><circle cx="122" cy="290" r="13"/><text x="122" y="294.5" text-anchor="middle">10</text></a><a class="mk" href="#parte-13" aria-label="Parte 13"><circle cx="122" cy="240" r="13"/><text x="122" y="244.5" text-anchor="middle">13</text></a><a class="mk" href="#parte-11" aria-label="Parte 11"><circle cx="300" cy="352" r="13"/><text x="300" y="356.5" text-anchor="middle">11</text></a><a class="mk" href="#parte-12" aria-label="Parte 12"><circle cx="132" cy="116" r="13"/><text x="132" y="120.5" text-anchor="middle">12</text></a>
+<text class="s-txt-m" x="950" y="18" text-anchor="end" font-style="italic">Esquema ilustrativo, sem escala</text>
+</svg><p class="cap">Clique nos números do esquema para ver a função de cada parte. As dimensões calculadas estão nos desenhos cotados mais abaixo.</p></div>
+<ol class="parts">
+<li class="part" id="parte-1"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">1</span>Dispositivo de entrada</h3><p>Distribui o efluente do tanque séptico ao longo de toda a largura do leito, de modo que todo o volume do wetland participe do tratamento. Deve ser projetado com base em cálculos hidráulicos e, quando possível, ficar abaixo do nível do leito, para evitar o contato do esgoto com pessoas e vetores. Se for executado com tubulações ou canais abertos, para facilitar a limpeza, convém prever proteção contra o contato humano e a proliferação de mosquitos. Em sistemas de pequeno porte, é usual uma tubulação DN 100 mm com furos de 20 mm espaçados a cada 10 cm.</p><div class="live" data-live="Lw" hidden></div><span class="ref">NBR 17076:2024, H.4.1 a H.4.4; von Sperling e Sezerino (2018), Tabela 2</span></li>
+<li class="part" id="parte-2"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">2</span>Zona de entrada</h3><p>Faixa inicial do leito, preenchida com material de granulometria maior que a do leito principal, que facilita a distribuição hidráulica do afluente. O comprimento recomendado é entre 0,5 e 1,0 m, com brita 4 (50 a 76 mm) ou pedra de mão. A maior colmatação tende a ocorrer na saída dessa zona e no trecho inicial do leito filtrante, e por isso a ferramenta verifica a taxa de aplicação orgânica na seção transversal.</p><span class="ref">NBR 17076:2024, H.2.3 (Nota); von Sperling e Sezerino (2018), Tabelas 2 e 3</span></li>
+<li class="part" id="parte-3"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">3</span>Leito filtrante (meio suporte)</h3><p>Material onde os microrganismos se fixam e onde o esgoto é depurado por processo predominantemente biológico. Deve resistir aos esforços e às atividades químicas e biológicas do leito, permitir a formação de biofilme e o crescimento das plantas, ter grãos não achatados e ser isento de solo e de finos. A granulometria do meio filtrante deve corresponder à brita 0 (4,8 a 9,5 mm), à brita 1 (9,5 a 19 mm) ou à brita 2 (19 a 25 mm), não devendo ser misturados materiais de granulometrias diferentes. Granulometrias menores propiciam melhor capacidade de filtração, mas conduzem a entupimentos (colmatação) mais rápidos e, por isso, devem estar associadas a maiores alturas do meio suporte e a menores taxas de aplicação hidráulica.</p><div class="live" data-live="Hs" hidden></div><span class="ref">NBR 17076:2024, 3.33, 3.57, H.3.4 e H.3.8; von Sperling e Sezerino (2018), Tabela 1</span></li>
+<li class="part" id="parte-4"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">4</span>Lâmina de esgoto</h3><p>O esgoto escoa na horizontal, preenchendo os vazios entre os grãos (meio saturado), com o nível abaixo do topo do material filtrante. A lâmina máxima deve ficar 0,10 m abaixo do topo do leito, para que o esgoto em tratamento não fique acessível a animais, insetos ou ao contato humano.</p><div class="live" data-live="p" hidden></div><span class="ref">NBR 17076:2024, H.3.5; von Sperling e Sezerino (2018), item 3.1</span></li>
+<li class="part" id="parte-5"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">5</span>Vegetação (macrófitas)</h3><p>As macrófitas são plantadas sobre o leito filtrante e, além de sua função no tratamento, promovem a valorização paisagística do sistema e a estabilização da superfície do leito (Walzburiech; Schroeder; Sezerino, 2019). Devem ser usadas macrófitas que se adaptem bem às condições operacionais do sistema. A densidade de plantio recomendada é de 4 propágulos por m², podendo variar de acordo com a espécie. Durante a fase de crescimento da planta, devem ser realizados cortes mais frequentes para potencializar a capacidade de extração de nutrientes e outros compostos.</p><span class="ref">Walzburiech, Schroeder e Sezerino (2019); von Sperling e Sezerino (2018), Tabela 2</span></li>
+<li class="part" id="parte-6"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">6</span>Zona de saída</h3><p>Faixa final do leito, também com material de maior granulometria, onde fica a tubulação de coleta. O comprimento recomendado é entre 0,5 e 1,0 m.</p><span class="ref">von Sperling e Sezerino (2018), Tabela 2</span></li>
+<li class="part" id="parte-7"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">7</span>Tubulação de coleta</h3><p>Recolhe o efluente tratado em toda a largura inferior do leito, próxima ao fundo. Deve ser dimensionada por cálculo hidráulico; na falta de dados, a norma recomenda DN mínimo de 100 mm, com furos de 20 mm a cada 100 mm, localizados acima da linha média do tubo.</p><span class="ref">NBR 17076:2024, H.4.5 e H.4.6; von Sperling e Sezerino (2018), Tabela 2</span></li>
+<li class="part" id="parte-8"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">8</span>Tubos-guia</h3><p>Ligados ao sistema de drenagem de fundo e com a extremidade acima da superfície do leito, permitem a ventilação do leito e a limpeza eventual com jato d'água.</p><span class="ref">NBR 17076:2024, H.4.7</span></li>
+<li class="part" id="parte-9"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">9</span>Controlador de nível</h3><p>Dispositivo de saída que permite ajustar a altura do nível saturado até a altura de projeto e, se necessário, drenar o wetland. É o nível da tubulação de saída que define o nível d'água no final do leito. Pode ser uma tubulação regulável, uma tubulação flexível ou uma válvula telescópica, normalmente instalada em caixa fora do wetland.</p><div class="live" data-live="p" hidden></div><span class="ref">NBR 17076:2024, H.4.8; von Sperling e Sezerino (2018), Tabelas 1 e 2</span></li>
+<li class="part" id="parte-10"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">10</span>Impermeabilização e paredes</h3><p>As paredes devem garantir a estabilidade da unidade, e os materiais e o método construtivo devem assegurar estanqueidade e durabilidade, comprovadas por ensaio antes do início da operação. Quando escavado em solo, usa-se geomembrana ou lona plástica intercalada com manta geotêxtil; para geomembrana de PEAD, é recomendada espessura mínima de 1,0 mm em sistemas individuais e 1,5 mm para populações acima de cerca de 50 habitantes.</p><span class="ref">NBR 17076:2024, 5.18, H.3.2 e H.3.3; von Sperling e Sezerino (2018), Tabelas 1 e 2</span></li>
+<li class="part" id="parte-11"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">11</span>Declividade de fundo</h3><p>A NBR 17076 indica 1 % na direção da saída. Segundo a literatura, a declividade compensa a perda de carga causada pela colmatação dos poros, que eleva o nível na entrada ao longo do tempo; com taxas de aplicação hidráulica baixas e em sistemas de pequeno porte, ela pode ser desnecessária. Por isso, na ferramenta a declividade é definida pela TAH: 1 % quando a TAH é igual ou superior a 0,06 m³/(m²·d), isto é, 75 % do máximo admitido pela NBR 17076, e fundo nivelado nos demais casos.</p><div class="live" data-live="dec" hidden></div><span class="ref">NBR 17076:2024, H.3.1; von Sperling e Sezerino (2018), Tabela 1</span></li>
+<li class="part" id="parte-12"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">12</span>Borda livre</h3><p>Altura entre o topo do leito filtrante e o topo da parede ou o nível do terreno. A NBR 17076 recomenda no mínimo 0,20 m; na literatura, são admitidos valores de 0,10 a 0,20 m.</p><div class="live" data-live="bL" hidden></div><span class="ref">NBR 17076:2024, H.3.6; von Sperling e Sezerino (2018), Tabela 1</span></li>
+<li class="part" id="parte-13"><button type="button" class="part-close" aria-label="Fechar">×</button><h3><span class="n">13</span>Inclinação das paredes ou taludes internos</h3><p>A inclinação das paredes ou taludes internos é expressa pela relação horizontal:vertical (Z). Em sistemas de pequeno porte ou individuais, costuma-se adotar paredes verticais de alvenaria ou concreto, ou ainda unidades pré-fabricadas, como as de fibra de vidro; nesse caso não há inclinação, ou seja, Z = 0:1. Quando a unidade é escavada em solo e possui taludes internos, a inclinação depende do tipo de solo, local ou de empréstimo, e deve ser definida a partir do conhecimento geotécnico desse material, sendo usuais valores de Z entre 1:1 e 2:1. Nos desenhos da ferramenta foram adotadas paredes verticais (Z = 0:1).</p><span class="ref">von Sperling e Sezerino (2018), Tabela 1</span></li>
+</ol>
+</div>
+</details>
+
+<div class="layout">
+<form id="f" novalidate onsubmit="return false">
+  <fieldset>
+    <legend><span class="n">1</span> População e esgoto afluente</legend>
+    <div class="field" id="w-func">
+      <label for="func">Número de funcionários</label>
+      <div class="inrow"><input type="number" id="func" min="1" step="1" value="10"><span class="u">pessoas</span></div>
+      <span class="hint">Mínimo de 1.</span>
+      <div class="err">Informe um número inteiro igual ou maior que 1.</div>
+    </div>
+    <div class="field" id="w-aInt">
+      <label for="aInt">Alunos em período integral</label>
+      <div class="inrow"><input type="number" id="aInt" min="0" step="1" value="0"><span class="u">alunos</span></div>
+      <div class="err">Informe um número inteiro igual ou maior que 0.</div>
+    </div>
+    <div class="field" id="w-aMP">
+      <label for="aMP">Alunos em meio período</label>
+      <div class="inrow"><input type="number" id="aMP" min="0" step="1" value="130"><span class="u">alunos</span></div>
+      <span class="hint">O total de alunos (integral + meio período) deve ser de no mínimo 5.</span>
+      <div class="err">O total de alunos deve ser de no mínimo 5.</div>
+    </div>
+    <div class="const">
+      <table>
+        <tr><th>Contribuições adotadas</th><th>q (L/pessoa·d)</th><th>Lf (L/pessoa·d)</th></tr>
+        <tr><td>Funcionários e alunos integrais</td><td>100</td><td>0,30</td></tr>
+        <tr><td>Alunos de meio período</td><td>50</td><td>0,20</td></tr>
+      </table>
+      Fonte: NBR 17076:2024, Tabela 1 (escola de período integral e de meio período).
+    </div>
+    <div class="field" id="w-dbo">
+      <label>Concentração de DBO do esgoto bruto</label>
+      <div class="inrow"><b>350 mg/L</b><span class="u">valor fixo</span></div>
+      <span class="hint">Valor típico de esgoto doméstico bruto (von Sperling, 1996, Quadro 2.7, p. 79).</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">2</span> Tanque séptico</legend>
+    <div class="field" id="w-temp">
+      <label for="temp">Temperatura média do mês mais frio</label>
+      <div class="inrow"><input type="number" id="temp" step="0.1" value="16" placeholder="ex.: 15"><span class="u">°C</span></div>
+      <span class="hint">Define a taxa de acumulação de lodo K (NBR 17076, Tabela A.2). Intervalo entre limpezas adotado: 1 ano.</span>
+      <div class="err">Informe a temperatura para calcular o tanque séptico.</div>
+    </div>
+    <div class="field" id="w-rTS">
+      <label for="rTS">Relação comprimento/largura do tanque</label>
+      <div class="inrow"><input type="number" id="rTS" min="2" max="4" step="0.1" value="3"><span class="u">entre 2 e 4</span></div>
+      <span class="hint">NBR 17076, A.3 d.</span>
+      <div class="err">Use um valor entre 2 e 4.</div>
+    </div>
+    <div class="field" id="w-hTS">
+      <label for="hTS">Profundidade útil adotada (opcional)</label>
+      <div class="inrow"><input type="number" id="hTS" step="0.05" placeholder="mínimo da faixa"><span class="u">m</span></div>
+      <span class="hint" id="hTS-hint">Em branco, adota-se o mínimo da faixa da Tabela A.3 para o volume calculado.</span>
+      <div class="err" id="hTS-err">Fora da faixa da Tabela A.3.</div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">3</span> Eficiência do tratamento primário</legend>
+    <div class="field" id="w-ef">
+      <label>Remoção de DBO no tanque séptico</label>
+      <div class="inrow"><b>35 %</b><span class="u">valor fixo</span></div>
+      <span class="hint">Valor comum às faixas de von Sperling (1996), Quadro 3.2 (35 a 40 %), e de von Sperling e Sezerino (2018), Tabela 4 (25 a 35 %, para tanques sépticos antes de wetlands).</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">4</span> Wetland construído</legend>
+    <div class="field" id="w-taos">
+      <label for="taos">Taxa de aplicação orgânica superficial (TAOS)</label>
+      <div class="inrow"><input type="number" id="taos" min="6" max="15" step="0.1" value="10"><span class="u">gDBO/(m²·d)</span></div>
+      <span class="hint">Entre 6 e 15. Temperaturas mais altas permitem TAOS maior; para temperaturas mais baixas, use valores menores.</span>
+      <div class="err">Fora da faixa de 6 a 15: foi adotado o valor padrão de 10.</div>
+    </div>
+    <div class="field" id="w-rW">
+      <label for="rW">Relação comprimento : largura (C:L)</label>
+      <div class="inrow"><input type="number" id="rW" min="2" max="4" step="0.1" value="2"><span class="u">entre 2 e 4</span></div>
+      <span class="hint">O comprimento será C:L vezes a largura (NBR 17076, H.3.7).</span>
+      <div class="err">Use um valor entre 2 e 4.</div>
+    </div>
+    <div class="field" id="w-p">
+      <label for="p">Profundidade da lâmina de esgoto (p)</label>
+      <div class="inrow"><input type="number" id="p" min="0.4" max="0.8" step="0.01" value="0.74"><span class="u">m (0,40 a 0,80)</span></div>
+      <span class="hint">A altura do meio suporte será p + 0,10 m.</span>
+      <div class="err">Use um valor entre 0,40 e 0,80 m.</div>
+    </div>
+    <div class="field" id="w-bL">
+      <label>Borda livre</label>
+      <div class="radios">
+        <label><input type="radio" name="bL" value="0.1"> 0,10 m</label>
+        <label><input type="radio" name="bL" value="0.2" checked> 0,20 m</label>
+      </div>
+    </div>
+    <div class="field" id="w-por">
+      <label for="por">Porosidade do meio filtrante</label>
+      <div class="inrow"><input type="number" id="por" min="30" max="40" step="1" value="35"><span class="u">% (30 a 40)</span></div>
+      <span class="hint">Depende da granulometria; consulte a especificação do material (von Sperling e Sezerino, 2018, p. 59).</span>
+      <div class="err">Use um valor entre 30 e 40 %.</div>
+    </div>
+    <div class="field" id="w-dec">
+      <label>Declividade de fundo</label>
+      <div class="inrow"><b id="dec-out">—</b><span class="u">calculada pela TAH</span></div>
+      <span class="hint">Definida pela taxa de aplicação hidráulica superficial: TAH ≥ 0,06 m³/(m²·d) → i = 1 %; TAH &lt; 0,06 → i = 0 %. A literatura admite de 0 a 1 % e associa a declividade às taxas de aplicação hidráulica mais elevadas (von Sperling e Sezerino, 2018, Tabela 1); adotou-se como elevada a TAH igual ou superior a 75 % do máximo de 0,08 m³/(m²·d) da NBR 17076 (H.2.3).</span>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><span class="n">5</span> Eficiência global do sistema</legend>
+    <div class="field" id="w-efg">
+      <label>Remoção de DBO no sistema (tanque séptico + wetland)</label>
+      <div class="inrow"><b>85 %</b><span class="u">valor fixo</span></div>
+      <span class="hint">Limite inferior da faixa esperada (&gt; 85 %) para wetland horizontal precedido de tanque séptico, adotado a favor da segurança · von Sperling e Sezerino (2018), Tabela 4, p. 21.</span>
+    </div>
+  </fieldset>
+</form>
+
+<main>
+  <section class="block" aria-live="polite">
+    <h2>Verificações</h2>
+    <ul class="alerts" id="alerts"></ul>
+  </section>
+
+  <div class="sheet">
+    <h2>Tanque séptico prismático retangular</h2>
+    <div class="sub">Planta e corte longitudinal, na mesma escala. Medidas internas em metros. Os dispositivos de entrada e saída seguem as relações da NBR 17076:2024, A.4.</div>
+    <div class="drawing" id="dw-ts"></div>
+    <div class="stamp" id="stamp-ts"></div>
+  </div>
+
+  <div class="sheet">
+    <h2>Wetland construído de fluxo horizontal subsuperficial</h2>
+    <div class="sub">Planta (em escala) e corte longitudinal (escala vertical exagerada). Medidas em metros.</div>
+    <div class="drawing" id="dw-plan"></div>
+    <div class="drawing" id="dw-cut"></div>
+    <div class="stamp" id="stamp-w"></div>
+    <div class="veg" id="veg-w" hidden>
+      <h3>Vegetação (macrófitas)</h3>
+      <div class="veg-np"><b id="veg-np">–</b><span id="veg-np-calc"></span></div>
+      <div class="veg-fotos">
+        <figure><img src="typha.jpg" alt="Touceiras de taboa (Typha) com inflorescências marrons, em área alagada" width="720" height="480" loading="lazy"><figcaption><i>Typha</i> (taboa). Fonte: Silva (2023)</figcaption></figure>
+        <figure><img src="papiro.jpg" alt="Touceira de papiro-brasileiro (Cyperus giganteus) à beira d'água" width="720" height="480" loading="lazy"><figcaption><i>Cyperus giganteus</i> (papiro-brasileiro). Fonte: Jardim (2023)</figcaption></figure>
+      </div>
+      <div class="veg-cols">
+        <details class="veg-btn" id="veg-rec">
+          <summary>Recomendações</summary>
+          <ul>
+            <li>Usar plantas adaptadas às condições operacionais do sistema, preferencialmente nativas.</li>
+            <li>Cortar a parte aérea das plantas durante a fase de crescimento, para potencializar a extração de nutrientes.</li>
+            <li>Retirar da unidade as partes cortadas.</li>
+            <li>Controlar o crescimento de espécies invasoras.</li>
+          </ul>
+          <span class="ref">NBR 17076:2024, H.4.9 e H.5</span>
+        </details>
+        <details class="veg-btn" id="veg-plantas">
+          <summary>Plantas potencialmente utilizáveis</summary>
+          <ul>
+            <li><i>Typha</i> (taboa)</li>
+            <li><i>Cyperus papyrus</i> (papiro)</li>
+            <li><i>Zizanopsis bonariensis</i> (junco)</li>
+            <li><i>Juncus</i> spp. (junco)</li>
+            <li><i>Eleocharis</i> spp.</li>
+            <li><i>Alternanthera</i> spp.</li>
+            <li><i>Brachiaria</i> spp.</li>
+            <li><i>Cynodon</i> spp. (capim Tifton 85)</li>
+            <li><i>Pennisetum purpureum</i> (capim-elefante)</li>
+            <li><i>Chrysopogon zizanioides</i> (capim-vetiver)</li>
+            <li><i>Canna generalis</i> (biri)</li>
+          </ul>
+          <span class="ref">Outras plantas podem ser utilizadas, desde que se adaptem bem às condições operacionais do sistema. Von Sperling e Sezerino (2018), Tabela 2.</span>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>Eficiência global do sistema</h2>
+    <div class="sub-e">Remoção de DBO no conjunto tanque séptico + wetland construído, com eficiência global de 85 %, limite inferior da faixa indicada por von Sperling e Sezerino (2018, Tabela 4), adotado a favor da segurança.</div>
+    <div class="efic-t" id="efic-g"></div>
+  </section>
+
+  <section class="block">
+    <h2>Memorial de cálculo</h2>
+    <div class="memo"><table id="memo"></table></div>
+  </section>
+
+  <footer>
+    <p style="color:var(--ink);font-weight:500">Desenvolvido por Aline Zanini Teles de Oliveira para TCC de Eng. Sanitária e Ambiental na UFSC</p>
+    <p>Referências: ABNT NBR 17076:2024 – Projeto de sistema de tratamento de esgoto de menor porte – Requisitos. VON SPERLING, M.; SEZERINO, P. H. Dimensionamento de wetlands construídos no Brasil. Boletim Wetlands Brasil, Edição Especial, dez. 2018. VON SPERLING, M. Introdução à qualidade das águas e ao tratamento de esgotos. 2. ed. Belo Horizonte: DESA/UFMG, 1996. WALZBURIECH, L.; SCHROEDER, A. K.; SEZERINO, P. H. Aplicabilidade da ecotecnologia dos wetlands construídos no tratamento de esgoto de forma descentralizada nos campi da UFSC. [Florianópolis]: GESAD/UFSC, 2019. Cartilha. Disponível em: <a href="https://gesad.ufsc.br/files/2019/09/CARTILHA-Wetlands-Constru%C3%ADdos-GESAD-2020.pdf">https://gesad.ufsc.br/files/2019/09/CARTILHA-Wetlands-Constru%C3%ADdos-GESAD-2020.pdf</a>. Acesso em: 8 nov. 2026. JARDIM, S. Papiro brasileiro (<i>Cyperus giganteus</i>). Coisas de Sítio, [S. l.], 11 jun. 2023. Disponível em: <a href="https://coisasdesitio.com.br/blog/papiro-cyperus-giganteus">https://coisasdesitio.com.br/blog/papiro-cyperus-giganteus</a>. Acesso em: 10 nov. 2026. SILVA, M. da. Descubra a beleza da <i>Typha latifolia</i>. Meu Verde Jardim, [S. l.], 15 maio 2023. Disponível em: <a href="https://meuverdejardim.com.br/typha-latifolia-taboa-tabua-larga-tabua-de-espiga-negra-espadana/">https://meuverdejardim.com.br/typha-latifolia-taboa-tabua-larga-tabua-de-espiga-negra-espadana/</a>. Acesso em: 10 nov. 2026.</p>
+  </footer>
+</main>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const fmt = (v,d=2) => (v==null||!isFinite(v)) ? "–" : v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+function val(id){ const s=String($(id).value).trim().replace(",","."); if(s==="") return null; const v=parseFloat(s); return isNaN(v)?null:v; }
+function setInvalid(id,bad){ const w=$("w-"+id); if(w) w.classList.toggle("invalid",!!bad); }
+
+// NBR 17076:2024, Tabela A.1
+function tempoDetencao(Q){
+  if(Q<=1500) return 1.00; if(Q<=3000) return 0.92; if(Q<=4500) return 0.83;
+  if(Q<=6000) return 0.75; if(Q<=7500) return 0.67; if(Q<=9000) return 0.58;
+  if(Q<=12000) return 0.50; return null;
+}
+// NBR 17076:2024, Tabela A.2 (intervalo entre limpezas = 1 ano; em t = 10 °C adota-se a coluna t <= 10)
+function taxaK(t){ if(t<=10) return 94; if(t<=20) return 65; return 57; }
+// NBR 17076:2024, Tabela A.3
+function faixaH(V){ if(V<=6) return [1.2,2.2]; if(V<=10) return [1.5,2.5]; return [1.8,2.8]; }
+
+const ceil2 = x => Math.ceil(x*100-1e-9)/100;
+const floor1 = x => Math.floor(x*10+1e-9)/10;
+
+function calc(){
+  const A=[]; // alertas
+  // ---------- entradas ----------
+  const func=val("func"), aInt=val("aInt"), aMP=val("aMP");
+  const okFunc = func!=null && Number.isInteger(func) && func>=1;
+  const okInt = aInt!=null && Number.isInteger(aInt) && aInt>=0;
+  const okMP0 = aMP!=null && Number.isInteger(aMP) && aMP>=0;
+  const okAlunos = okInt && okMP0 && (aInt+aMP)>=5;
+  setInvalid("func",!okFunc); setInvalid("aInt",!okInt); setInvalid("aMP",!okAlunos);
+  const dbo=350;                                // mg/L, valor típico fixo (von Sperling, 1996)
+  const temp=val("temp"); setInvalid("temp",temp==null);
+  const rTS=val("rTS"); const okRTS = rTS!=null && rTS>=2 && rTS<=4; setInvalid("rTS",!okRTS);
+  const efP=35; const okEf=true; // valor fixo, a favor da segurança
+  let taos=val("taos"); const okTaos = taos!=null && taos>=6 && taos<=15; setInvalid("taos",!okTaos); if(!okTaos) taos=10;
+  const rW=val("rW"); const okRW = rW!=null && rW>=2 && rW<=4; setInvalid("rW",!okRW);
+  const p=val("p"); const okP = p!=null && p>=0.4 && p<=0.8; setInvalid("p",!okP);
+  const bL=parseFloat(document.querySelector('input[name=bL]:checked').value);
+  const porP=val("por"); const okPor = porP!=null && porP>=30 && porP<=40; setInvalid("por",!okPor);
+
+  const R = {};
+  const baseOk = okFunc && okAlunos;
+  if(baseOk){
+    R.N = func+aInt+aMP;
+    R.nInt = func+aInt;
+    R.Q = R.nInt*100 + aMP*50;                 // L/d
+    R.cDBO = R.Q*dbo/1e6;                       // kg/d
+    R.Lf = R.nInt*0.30 + aMP*0.20;              // L/d
+    R.T = tempoDetencao(R.Q);
+    R.foraEscopo = R.Q>12000 || R.cDBO>3.8;
+    R.foraQ = R.Q>12000;
+    R.foraC = !R.foraQ && R.cDBO>3.8;
+    R.fora = R.foraQ || R.foraC;
+    R.foraMsg = R.foraQ ? "Dimensionamento suspenso: a vazão ultrapassa o limite de 12 000 L/d da NBR 17076:2024."
+                        : "Dimensionamento suspenso: a carga orgânica ultrapassa o limite de 3,80 kgDBO/d da NBR 17076:2024.";
+    if(R.foraQ) A.push({t:"bad",h:`Vazão de ${fmt(R.Q,0).replace(/\./g," ")} L/d acima do limite de 12 000 L/d: o sistema não se enquadra na NBR 17076:2024.`,
+      b:"O dimensionamento foi suspenso. Escolha outro sistema de tratamento, adequado a vazões maiores, ou divida a contribuição em sistemas independentes, cada um com vazão de até 12 000 L/d.",ref:"NBR 17076:2024, Seção 1 e A.1"});
+    else if(R.foraC) A.push({t:"bad",h:`Carga orgânica de ${fmt(R.cDBO)} kgDBO/d acima do limite de 3,80 kgDBO/d: o sistema não se enquadra na NBR 17076:2024.`,
+      b:"O dimensionamento foi suspenso. Escolha outro sistema de tratamento, adequado a cargas maiores, ou divida a contribuição em sistemas independentes, cada um com carga de até 3,80 kgDBO/d.",ref:"NBR 17076:2024, Seção 1 e H.1"});
+  }
+
+  // ---------- tanque séptico ----------
+  if(baseOk && !R.fora && R.T!=null && temp!=null && okRTS){
+    R.K = taxaK(temp);
+    R.V = (1000 + R.Q*R.T + R.K*R.Lf)/1000;    // m³
+    const [hmin,hmax] = faixaH(R.V); R.hmin=hmin; R.hmax=hmax;
+    $("hTS-hint").textContent = `Faixa para o volume calculado: ${fmt(hmin)} a ${fmt(hmax)} m (Tabela A.3). Em branco, adota-se ${fmt(hmin)} m.`;
+    let H = val("hTS"); let hBad=false;
+    if(H==null){ H=hmin; } else if(H<hmin-1e-9 || H>hmax+1e-9){ hBad=true; H=hmin; }
+    setInvalid("hTS",hBad);
+    $("hTS-err").textContent = `Fora da faixa de ${fmt(hmin)} a ${fmt(hmax)} m. Foi adotado ${fmt(hmin)} m.`;
+    R.H=H;
+    R.Hint=H+0.30;                          // altura interna mínima = h + 0,30 m (NBR 17076, A.4 d)
+    let W=Math.sqrt(R.V/(rTS*H)), L=rTS*W, minimo=false;
+    if(W<0.8){ W=0.8; L=R.V/(W*H); if(L/W<2){ L=1.6; minimo=true; } }
+    R.Wts=W; R.Lts=L; R.rTSef=L/W; R.Vreal=W*L*H; R.tsMin=minimo;
+    if(minimo) A.push({t:"info",h:"Tanque séptico com dimensões mínimas.",
+      b:`O volume calculado é menor que o de um tanque com as dimensões mínimas (0,80 × 1,60 × ${fmt(H)} m). Foram adotadas as dimensões mínimas, resultando em ${fmt(R.Vreal)} m³ de volume útil.`,ref:"NBR 17076:2024, A.3"});
+  } else {
+    setInvalid("hTS",false);
+  }
+
+  // ---------- eficiência ----------
+  if(baseOk && okEf && !R.fora){
+    R.ef = efP/100;
+    R.Lt = R.cDBO*(1-R.ef)*1000;               // g/d
+    R.Ce = dbo*(1-R.ef);                        // g/m³
+  }
+
+  // ---------- eficiência global (tanque séptico + wetland) ----------
+  if(baseOk && !R.fora){
+    R.Eg = 0.85;                                // eficiência global assumida
+    R.DBOrem = dbo*R.Eg;  R.cDBOrem = R.cDBO*R.Eg;      // g/m³ e kg/d
+    R.DBOef  = dbo*(1-R.Eg); R.cDBOef = R.cDBO*(1-R.Eg);
+  }
+
+  // ---------- wetland ----------
+  const wOk = baseOk && okEf && okRW && okP && okPor && !R.fora;
+  if(wOk){
+    R.taos=taos; R.rW=rW; R.p=p; R.bL=bL; R.por=porP/100;
+    R.A = R.Lt/taos;
+    R.Lw = Math.sqrt(R.A/rW);
+    R.Cw = R.Lw*rW;
+    R.Hs = p+0.10;
+    R.Ht = R.Hs+bL;
+    R.Vu = R.Cw*R.Lw*p*R.por;
+    R.TDH = R.Vu/(R.Q/1000);
+    R.TAOST = R.Lt/(R.Lw*p);
+    R.TAH = (R.Q/1000)/R.A;
+    R.dec = R.TAH>=0.06-1e-9 ? 0.01 : 0;             // declividade definida pela TAH
+    R.delta = R.Cw*R.dec;
+    R.Np = Math.ceil(R.A*4 - 1e-9);           // propágulos (4 por m², von Sperling e Sezerino, 2018)
+
+    // Seção transversal
+    if(R.TAOST>250){
+      const S=[];
+      const pMin = ceil2(R.Lt/(250*R.Lw));
+      const rMax = floor1(R.A*Math.pow(250*p/R.Lt,2));
+      const taosMax = floor1(Math.pow(250*p,2)/(rW*R.Lt));
+      if(pMin<=0.8) S.push({txt:`Aumente a profundidade da lâmina de esgoto para pelo menos ${fmt(pMin)} m (máximo 0,80 m).`,set:{p:pMin}});
+      if(rMax>=2) S.push({txt:`Reduza a relação C:L para no máximo ${fmt(rMax,1)}:1 (mínimo 2:1).`,set:{rW:rMax}});
+      if(taosMax>=6) S.push({txt:`Reduza a TAOS para no máximo ${fmt(taosMax,1)} gDBO/(m²·d) (mínimo 6).`,set:{taos:taosMax}});
+      if(S.length===0){
+        const W2=Math.sqrt(R.A/2); const p2=ceil2(R.Lt/(250*W2));
+        if(p2<=0.8) S.push({txt:`Nenhum ajuste isolado atende. Combine: relação C:L de 2:1 e profundidade da lâmina de pelo menos ${fmt(p2)} m.`,set:{rW:2,p:p2}});
+        else {
+          const t3=floor1(Math.pow(250*0.8,2)/(2*R.Lt));
+          if(t3>=6) S.push({txt:`Nenhum ajuste isolado atende. Combine: relação C:L de 2:1, profundidade da lâmina de 0,80 m e TAOS de no máximo ${fmt(t3,1)} gDBO/(m²·d).`,set:{rW:2,p:0.8,taos:t3}});
+          else S.push({txt:"Não há combinação de C:L, p e TAOS dentro das faixas adotadas que atenda ao limite. Avalie dividir a contribuição em mais de um sistema.",set:null});
+        }
+      }
+      A.push({t:"bad",h:`Taxa de aplicação orgânica na seção transversal: ${fmt(R.TAOST,1)} gDBO/(m²·d), acima do máximo de 250.`,
+        b:"Para atender à norma:",S,ref:"NBR 17076:2024, H.2.3 b; von Sperling e Sezerino (2018), Tabela 3"});
+    }
+    if(R.TAH>0.08){
+      const tMax=floor1(0.08*R.Lt/(R.Q/1000));
+      A.push({t:"bad",h:`Taxa de aplicação hidráulica superficial: ${fmt(R.TAH,3)} m³/(m²·d), acima do máximo de 0,08.`,
+        b:"Para atender à norma:",S:[{txt:`Reduza a TAOS para no máximo ${fmt(tMax,1)} gDBO/(m²·d), aumentando a área superficial.`,set:tMax>=6?{taos:tMax}:null}],
+        ref:"NBR 17076:2024, H.2.3 c"});
+    }
+    if(R.Lw>30){
+      A.push({t:"bad",h:`Largura do wetland de ${fmt(R.Lw)} m, acima de 30 m.`,
+        b:"Aumente a relação C:L ou aumente a TAOS.",ref:"NBR 17076:2024, H.3.7 (Nota)"});
+    }
+  }
+
+  // incompletos
+  if(baseOk && temp==null) A.push({t:"info",h:"Informe a temperatura do mês mais frio.",b:"Ela é necessária para calcular o volume do tanque séptico.",ref:"NBR 17076:2024, Tabela A.2"});
+  if(!baseOk) A.push({t:"info",h:"Há dados de entrada inválidos.",b:"Corrija os campos destacados para concluir o cálculo.",ref:""});
+  if(wOk && !A.some(a=>a.t==="bad")) A.unshift({t:"ok",h:"Todos os critérios verificados atendem à NBR 17076:2024.",b:"",ref:""});
+  // TAOS fora da faixa: aviso no topo da lista, antes da mensagem geral
+  if(!okTaos) A.unshift({t:"warn",h:"TAOS fora do limite permitido, valor considerado = 10.",
+    b:"A TAOS deve estar entre 6 e 15 gDBO/(m²·d). Os resultados abaixo foram calculados com 10 gDBO/(m²·d); corrija o campo para usar outro valor.",
+    ref:"von Sperling e Sezerino (2018), Tabela 3"});
+
+  renderAlerts(A);
+  renderMemo(R,{baseOk,wOk,temp,dbo,func,aInt,aMP,rTS});
+  renderWetland(R,wOk);
+  renderEfic(R);
+  renderLive(R,wOk);
+  document.getElementById("dec-out").textContent = wOk ? fmt(R.dec*100,0)+" %" : "—";
+  renderTS(R);
+}
+
+function renderLive(R,ok){
+  const m={
+    Lw:()=>`Neste dimensionamento, a entrada cobre a largura de <b>${fmt(R.Lw)} m</b>.`,
+    Hs:()=>`Neste dimensionamento: altura do leito Hs = <b>${fmt(R.Hs)} m</b>, porosidade <b>${fmt(R.por*100,0)} %</b>.`,
+    p:()=>`Neste dimensionamento: lâmina p = <b>${fmt(R.p)} m</b>, 0,10 m abaixo do topo do leito (Hs = ${fmt(R.Hs)} m).`,
+    dec:()=>`Neste dimensionamento: TAH = ${fmt(R.TAH,3)} m³/(m²·d), logo i = <b>${fmt(R.dec*100,1)} %</b>` + (R.dec>0 ? `, desnível de ${fmt(R.delta)} m ao longo de ${fmt(R.Cw)} m.` : ` (fundo nivelado).`),
+    bL:()=>`Neste dimensionamento: borda livre de <b>${fmt(R.bL)} m</b>.`
+  };
+  document.querySelectorAll("[data-live]").forEach(el=>{
+    const f=m[el.dataset.live];
+    if(ok&&f){el.innerHTML=f();el.hidden=false;}else{el.hidden=true;}
+  });
+}
+
+function renderAlerts(A){
+  const ul=$("alerts"); ul.innerHTML="";
+  A.forEach(a=>{
+    const li=document.createElement("li"); li.className="alert "+a.t;
+    let html=`<strong>${a.h}</strong>`;
+    if(a.b) html+=`<div>${a.b}</div>`;
+    if(a.S){ html+=`<ul class="sugg">`+a.S.map((s,i)=>`<li>${s.txt}${s.set?` <button type="button" data-set='${JSON.stringify(s.set)}'>Aplicar</button>`:""}</li>`).join("")+`</ul>`; }
+    if(a.ref) html+=`<div class="ref">${a.ref}</div>`;
+    li.innerHTML=html; ul.appendChild(li);
+  });
+  ul.querySelectorAll("button[data-set]").forEach(b=>b.addEventListener("click",()=>{
+    const s=JSON.parse(b.dataset.set);
+    if(s.p!=null) $("p").value=s.p;
+    if(s.rW!=null) $("rW").value=s.rW;
+    if(s.taos!=null) $("taos").value=s.taos;
+    calc();
+  }));
+}
+
+function renderMemo(R,X){
+  const rows=[];
+  const g=t=>rows.push(`<tr class="grp"><td colspan="5">${t}</td></tr>`);
+  const r=(sym,desc,v,u,ref,chk)=>rows.push(`<tr><td>${sym}</td><td>${desc}${ref?`<div class="ref">${ref}</div>`:""}</td><td class="v">${v}</td><td>${u}</td><td>${chk||""}</td></tr>`);
+  const ok=b=>b?'<span class="tag ok">atende</span>':'<span class="tag bad">não atende</span>';
+  rows.push(`<tr><th>Símbolo</th><th>Grandeza</th><th style="text-align:right">Valor</th><th>Unidade</th><th>Verificação</th></tr>`);
+  g("1. População e esgoto afluente");
+  if(X.baseOk){
+    r("N","População contribuinte (funcionários + alunos)",fmt(R.N,0),"pessoas","");
+    r("Q","Vazão média total = (func. + alunos int.) × 100 + alunos m.p. × 50",fmt(R.Q,0),"L/d","NBR 17076, Tabela 1",ok(R.Q<=12000));
+    r("","Carga de DBO = Q × DBO (DBO = 350 mg/L, valor típico; von Sperling, 1996, Quadro 2.7)",fmt(R.cDBO),"kgDBO/d","Limite: 3,80 kgDBO/d (NBR 17076, H.1)",ok(R.cDBO<=3.8));
+  } else r("","Dados de entrada incompletos ou inválidos","–","","");
+  g("2. Tanque séptico");
+  if(R.fora){ r("",R.foraMsg,"–","",""); }
+  else if(X.baseOk){
+    r("T","Período de detenção",fmt(R.T),"d","NBR 17076, Tabela A.1");
+    r("K","Taxa de acumulação de lodo (1 ano)",R.K!=null?fmt(R.K,0):"–","d",X.temp!=null?`NBR 17076, Tabela A.2 (t = ${fmt(X.temp,1)} °C)`:"Informe a temperatura");
+    r("Lf·N","Contribuição de lodo fresco = (func. + alunos int.) × 0,30 + alunos m.p. × 0,20",fmt(R.Lf,1),"L/d","NBR 17076, Tabela 1");
+    if(R.V!=null){
+      r("V","Volume útil = 1 000 + N(qT + K·Lf)",fmt(R.V,3),"m³","NBR 17076, A.2");
+      r("h","Profundidade útil adotada",fmt(R.H),"m",`Faixa: ${fmt(R.hmin)} a ${fmt(R.hmax)} m (Tabela A.3)`,ok(R.H>=R.hmin-1e-9&&R.H<=R.hmax+1e-9));
+      r("W","Largura interna = √(V / (r·h))",fmt(R.Wts),"m","Mínimo 0,80 m (A.3 c)",ok(R.Wts>=0.8-1e-9));
+      r("L","Comprimento interno",fmt(R.Lts),"m","");
+      r("L/W","Relação comprimento/largura",fmt(R.rTSef),"–","Entre 2 e 4 (A.3 d)",ok(R.rTSef>=2-1e-9&&R.rTSef<=4+1e-9));
+      r("Hi","Altura interna mínima = h + 0,30",fmt(R.Hint),"m","Distância ≥ 0,30 m entre o nível do líquido e a laje (NBR 17076, A.4 d)");
+    }
+  }
+  g("3. Eficiência do tratamento primário");
+  if(R.Lt!=null){
+    r("E","Remoção de DBO adotada (valor fixo, comum às faixas de 35 a 40 % e de 25 a 35 %)",fmt(R.ef*100,0),"%","von Sperling (1996), Quadro 3.2; von Sperling e Sezerino (2018), Tabela 4");
+    r("","Carga de DBO afluente ao wetland = carga × (1 − E)",fmt(R.Lt,0),"gDBO/d","");
+    r("","Concentração de DBO afluente ao wetland",fmt(R.Ce,0),"mg/L","");
+  }
+  g("4. Wetland construído");
+  if(X.wOk){
+    r("TAOS","Taxa de aplicação orgânica superficial adotada",fmt(R.taos,1),"gDBO/(m²·d)","Entre 6 e 15 (NBR 17076, H.2.3 a)");
+    r("A","Área superficial = carga / TAOS",fmt(R.A),"m²","");
+    r("L","Largura = √(A / (C:L))",fmt(R.Lw),"m","Convém < 30 m (H.3.7, Nota)",ok(R.Lw<=30));
+    r("C","Comprimento = L × (C:L)",fmt(R.Cw),"m","");
+    r("p","Profundidade da lâmina de esgoto",fmt(R.p),"m","0,40 a 0,80 m (von Sperling e Sezerino, 2018, Tabela 1)");
+    r("Hs","Altura do meio suporte = p + 0,10",fmt(R.Hs),"m","0,50 a 0,90 m (NBR 17076, H.3.4 e H.3.5)",ok(R.Hs>=0.5-1e-9&&R.Hs<=0.9+1e-9));
+    r("bL","Borda livre",fmt(R.bL),"m","");
+    r("H","Altura total = Hs + bL",fmt(R.Ht),"m","");
+    r("i","Declividade de fundo (TAH ≥ 0,06 → 1 %; TAH < 0,06 → 0 %)",fmt(R.dec*100,1),"%","");
+    r("n","Porosidade do meio filtrante",fmt(R.por*100,0),"%","von Sperling e Sezerino (2018), p. 59");
+    r("Vu","Volume útil = C × L × p × n",fmt(R.Vu,3),"m³","");
+    r("Np","Número de propágulos de macrófitas = A × 4 (arredondado para cima)",fmt(R.Np,0),"unid.","Cerca de 4 propágulos/m², variável com a espécie (von Sperling e Sezerino, 2018, Tabela 2)");
+    g("4.1 Verificações do wetland");
+    r("TDH","Tempo de detenção hidráulica = Vu / Q",fmt(R.TDH),"d","");
+    r("TAOST","Taxa de aplicação orgânica na seção transversal = carga / (L × p)",fmt(R.TAOST,1),"gDBO/(m²·d)","Máximo 250 (NBR 17076, H.2.3 b)",ok(R.TAOST<=250));
+    r("TAH","Taxa de aplicação hidráulica superficial = Q / A",fmt(R.TAH,3),"m³/(m²·d)","Máximo entre 0,02 e 0,08 (NBR 17076, H.2.3 c)",ok(R.TAH<=0.08));
+  } else r("","Dados de entrada incompletos ou inválidos","–","","");
+  g("5. Eficiência global do sistema (tanque séptico + wetland)");
+  if(R.Eg!=null){
+    r("Eg","Eficiência global de remoção de DBO (limite inferior, a favor da segurança)",fmt(R.Eg*100,0),"%","von Sperling e Sezerino (2018), Tabela 4, p. 21");
+    r("","DBO removida no sistema = DBO × Eg",fmt(R.DBOrem,1),"mg/L","");
+    r("","Carga de DBO removida = carga × Eg",fmt(R.cDBOrem),"kgDBO/d","");
+    r("","DBO no efluente final = DBO × (1 − Eg)",fmt(R.DBOef,1),"mg/L","");
+    r("","Carga de DBO no efluente final = carga × (1 − Eg)",fmt(R.cDBOef),"kgDBO/d","");
+  } else r("","Dados de entrada incompletos ou inválidos","–","","");
+  $("memo").innerHTML=rows.join("");
+}
+
+function renderEfic(R){
+  const el=$("efic-g");
+  if(R.fora){ el.innerHTML=`<p class="pending">${R.foraMsg}</p>`; return; }
+  if(R.Eg==null){ el.innerHTML=`<p class="pending">Preencha os dados de entrada para calcular a eficiência global.</p>`; return; }
+  el.innerHTML=`<table><thead><tr><th>Unidade</th><th>Eficiência</th><th>DBO afluente</th><th>DBO removida</th><th>DBO restante</th></tr></thead><tbody>
+<tr><td class="u">mg DBO/L</td><td class="eg" rowspan="2">${fmt(R.Eg*100,0)} %</td><td>${fmt(350,1)}</td><td>${fmt(R.DBOrem,1)}</td><td>${fmt(R.DBOef,1)}</td></tr>
+<tr><td class="u">kg DBO/d</td><td>${fmt(R.cDBO,2)}</td><td>${fmt(R.cDBOrem,2)}</td><td>${fmt(R.cDBOef,2)}</td></tr>
+</tbody></table>`;
+}
+
+// ---------- desenho ----------
+const esc = s => String(s);
+function arrowHead(x,y,dir){ // dir: 'r','l','d','u'
+  const s=6; let pts;
+  if(dir==="r") pts=`${x},${y} ${x-s*1.6},${y-s} ${x-s*1.6},${y+s}`;
+  if(dir==="l") pts=`${x},${y} ${x+s*1.6},${y-s} ${x+s*1.6},${y+s}`;
+  if(dir==="d") pts=`${x},${y} ${x-s},${y-s*1.6} ${x+s},${y-s*1.6}`;
+  if(dir==="u") pts=`${x},${y} ${x-s},${y+s*1.6} ${x+s},${y+s*1.6}`;
+  return `<polygon class="s-arrow-h" points="${pts}"/>`;
+}
+function dimH(x1,x2,y,label,above){
+  const ty = above? y-6 : y+15;
+  return `<g><line class="s-dim" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>
+  <line class="s-dim" x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}"/><line class="s-dim" x1="${x2}" y1="${y-5}" x2="${x2}" y2="${y+5}"/>
+  <line class="s-dim" x1="${x1-3}" y1="${y+3}" x2="${x1+3}" y2="${y-3}"/><line class="s-dim" x1="${x2-3}" y1="${y+3}" x2="${x2+3}" y2="${y-3}"/>
+  <text class="s-txt" x="${(x1+x2)/2}" y="${ty}" text-anchor="middle">${label}</text></g>`;
+}
+function dimV(x,y1,y2,label,side){ // side: 'l' (texto à esquerda, horizontal), 'r', 'rot' (rotacionado)
+  let t;
+  const my=(y1+y2)/2;
+  if(side==="l") t=`<text class="s-txt" x="${x-7}" y="${my+4}" text-anchor="end">${label}</text>`;
+  else if(side==="r") t=`<text class="s-txt" x="${x+7}" y="${my+4}" text-anchor="start">${label}</text>`;
+  else t=`<text class="s-txt" transform="translate(${x-7},${my}) rotate(-90)" text-anchor="middle">${label}</text>`;
+  return `<g><line class="s-dim" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>
+  <line class="s-dim" x1="${x-5}" y1="${y1}" x2="${x+5}" y2="${y1}"/><line class="s-dim" x1="${x-5}" y1="${y2}" x2="${x+5}" y2="${y2}"/>
+  <line class="s-dim" x1="${x-3}" y1="${y1+3}" x2="${x+3}" y2="${y1-3}"/><line class="s-dim" x1="${x-3}" y1="${y2+3}" x2="${x+3}" y2="${y2-3}"/>${t}</g>`;
+}
+const DEFS = `<defs>
+ <pattern id="pGravel" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="var(--gravel)" opacity=".35"/><circle cx="2.5" cy="2.5" r="1.3" fill="var(--gravel-dark)"/><circle cx="7" cy="6.5" r="1.1" fill="var(--gravel-dark)"/></pattern>
+ <pattern id="pCoarse" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="var(--gravel)" opacity=".45"/><circle cx="4" cy="4" r="2.6" fill="none" stroke="var(--gravel-dark)"/><circle cx="10.5" cy="10.5" r="2.4" fill="none" stroke="var(--gravel-dark)"/></pattern>
+ <pattern id="wConc" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><circle cx="3" cy="4" r=".9" fill="var(--muted)"/><circle cx="9" cy="9" r="1.2" fill="var(--muted)"/><path d="M7 2l1.5 1.5" stroke="var(--muted)" stroke-width=".8"/></pattern>
+ <pattern id="pPlant" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 15 l-3 -7 M11 15 l0 -9 M11 15 l3 -7" stroke="var(--plant)" stroke-width="1.2" fill="none" stroke-linecap="round"/></pattern>
+</defs>`;
+
+function renderWetland(R,ok){
+  const plan=$("dw-plan"), cut=$("dw-cut"), st=$("stamp-w");
+  const veg=$("veg-w");
+  if(!ok){ plan.innerHTML=`<p class="pending">${R.fora?R.foraMsg:"Preencha os dados do wetland para gerar o desenho."}</p>`; cut.innerHTML=""; st.innerHTML=""; veg.hidden=true; return; }
+  veg.hidden=false;
+  $("veg-np").textContent=`${fmt(R.Np,0)} propágulos a plantar`;
+  $("veg-np-calc").textContent="4 propágulos/m² (variável com a espécie) · Boletim Wetlands Brasil (2018), Tabela 2";
+  // ---- planta (em escala) ----
+  const W0=820, H0=310, mx=150, my=40, aw=500, ah=200, pt=10;
+  const s=Math.min(aw/R.Cw, ah/R.Lw);
+  const w=R.Cw*s, h=R.Lw*s, x0=mx+(aw-w)/2, y0=my+(ah-h)/2;
+  const z=Math.max(14,Math.min(30,w*0.05));
+  const pym=y0+h/2, pxd=x0+z/2, pxcol=x0+w-z/2, pbx=x0+w+pt+14, pbs=52, pxp0=x0-pt-62, pxv=x0-pt-34;
+  const ppipe=(x1,y1,x2,y2,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="7"${dash?' stroke-dasharray="8 4"':''}/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="4"${dash?' stroke-dasharray="8 4"':''}/>`;
+  const pfarrows=[0.3,0.7].map(fy=>[0.32,0.52,0.72].map(fx=>{const ax=x0+w*fx, ay=y0+h*fy; return `<line class="s-arrow" x1="${ax-18}" y1="${ay}" x2="${ax+10}" y2="${ay}"/>${arrowHead(ax+15,ay,"r")}`;}).join("")).join("");
+  let g=`<svg viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Planta do wetland: comprimento ${fmt(R.Cw)} m e largura ${fmt(R.Lw)} m">${DEFS}
+  <text class="s-txt-b" x="10" y="18">Planta</text>
+  <rect x="${x0-pt}" y="${y0-pt}" width="${w+2*pt}" height="${h+2*pt}" fill="url(#wConc)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="var(--panel)"/>
+  <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#pGravel)"/>
+  <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="url(#pPlant)"/>
+  <rect x="${x0}" y="${y0}" width="${z}" height="${h}" fill="url(#pCoarse)"/>
+  <rect x="${x0+w-z}" y="${y0}" width="${z}" height="${h}" fill="url(#pCoarse)"/>
+  <rect class="s-thin" x="${x0}" y="${y0}" width="${w}" height="${h}"/>
+  <line class="s-thin" x1="${x0+z}" y1="${y0}" x2="${x0+z}" y2="${y0+h}" stroke-dasharray="3 3"/>
+  <line class="s-thin" x1="${x0+w-z}" y1="${y0}" x2="${x0+w-z}" y2="${y0+h}" stroke-dasharray="3 3"/>
+  ${pfarrows}
+  ${ppipe(pxp0,pym,pxd,pym)}
+  ${ppipe(pxd,y0+5,pxd,y0+h-5)}
+  <polygon points="${pxv-9},${pym-7} ${pxv+9},${pym+7} ${pxv+9},${pym-7} ${pxv-9},${pym+7}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.3"/>
+  ${arrowHead(pxp0+14,pym,"r")}
+  <text class="s-txt-m" x="${pxp0}" y="${pym-12}">afluente</text>
+  ${ppipe(pxcol,y0+5,pxcol,y0+h-5,true)}
+  ${ppipe(pxcol,pym,x0+w,pym,true)}
+  ${ppipe(x0+w,pym,pbx+16,pym)}
+  <rect x="${pbx}" y="${pym-pbs/2}" width="${pbs}" height="${pbs}" fill="url(#wConc)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="${pbx+6}" y="${pym-pbs/2+6}" width="${pbs-12}" height="${pbs-12}" fill="var(--panel)" stroke="var(--ink)" stroke-width=".8"/>
+  <circle cx="${pbx+16}" cy="${pym}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+  ${ppipe(pbx+pbs-6,pym,pbx+pbs+26,pym)}
+  <line class="s-arrow" x1="${pbx+pbs+28}" y1="${pym}" x2="${pbx+pbs+42}" y2="${pym}"/>${arrowHead(pbx+pbs+46,pym,"r")}
+  <text class="s-txt-m" x="${pbx+pbs+4}" y="${pym+20}">efluente</text>
+  ${dimH(x0,x0+w,y0+h+pt+24,`C = ${fmt(R.Cw)} m`)}
+  ${dimV(x0+w*0.42,y0,y0+h,`L = ${fmt(R.Lw)} m`,"r").replace('class="s-txt"','class="s-txt halo"')}
+  <text class="s-txt-m" x="${x0}" y="${y0-pt-8}">A = ${fmt(R.A)} m²   ·   C:L = ${fmt(R.rW,1)}:1</text>
+  <text class="s-txt-m" x="${x0-pt}" y="${H0-8}">Tubulação de distribuição na zona de entrada; coleta no fundo da zona de saída (tracejada). Paredes e tubos ilustrativos.</text>
+  </svg>`;
+  plan.innerHTML=g;
+
+  // ---- corte (escala vertical exagerada) ----
+  const CW=820, CH=400, xa=200, xb=560, yT=150;
+  const tot=R.Ht+R.delta, vs=170/tot, tw=12;
+  const yM=yT+R.bL*vs, yW=yM+0.10*vs, yBi=yT+R.Ht*vs, yBo=yT+(R.Ht+R.delta)*vs;
+  const zz=34;
+  const yAt = x => yBi + (yBo-yBi)*(x-xa)/(xb-xa);
+  // plantas com raízes (ilustrativas)
+  let plants="", roots="";
+  const n=Math.max(6,Math.floor((xb-xa-20)/34));
+  for(let k=0;k<n;k++){
+    const x=xa+18+k*(xb-xa-36)/(n-1), hgt=62+((k*37)%5)*9, s=(k%2?1:-1);
+    plants+=`<path d="M${x} ${yM} q${-10*s} ${-hgt*0.5} ${-18*s} ${-hgt*0.85} M${x} ${yM} q${-3*s} ${-hgt*0.6} ${-4*s} ${-hgt} M${x} ${yM} q${6*s} ${-hgt*0.55} ${14*s} ${-hgt*0.9} M${x} ${yM} q${12*s} ${-hgt*0.35} ${22*s} ${-hgt*0.6} M${x} ${yM} q${-14*s} ${-hgt*0.3} ${-24*s} ${-hgt*0.5}" stroke="var(--plant)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if(k%2===0) plants+=`<line x1="${x+2}" y1="${yM}" x2="${x+2}" y2="${yM-hgt-14}" stroke="var(--plant)" stroke-width="1.4"/><rect x="${x}" y="${yM-hgt-12}" width="5" height="13" rx="2.5" fill="var(--gravel-dark)"/>`;
+    const rd=Math.min(0.55*(yAt(x)-yM), 46);
+    roots+=`<path d="M${x} ${yM} q-2 ${rd*0.5} -9 ${rd} M${x} ${yM} q1 ${rd*0.6} 0 ${rd*1.05} M${x} ${yM} q3 ${rd*0.5} 9 ${rd*0.9} M${x-1} ${yM+rd*0.45} l-7 ${rd*0.25} M${x+1} ${yM+rd*0.55} l7 ${rd*0.2}" stroke="var(--gravel-dark)" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+  }
+  const xc=xb+tw+14, wc=64, yPipeIn=yM+(yW-yM)/2, xin=xa+zz-4, xp0=124, xv=154;
+  const flow=[0.3,0.5,0.7].map(f=>{const x=xa+(xb-xa)*f, y=(yW+yAt(x))/2+6; return `<line class="s-arrow" x1="${x-22}" y1="${y}" x2="${x+14}" y2="${y+2}"/>${arrowHead(x+20,y+2,"r")}`;}).join("");
+  let c=`<svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="Corte longitudinal do wetland">${DEFS}
+  <text class="s-txt-b" x="10" y="18">Corte longitudinal</text>
+  <polygon points="${xa-tw},${yT} ${xa},${yT} ${xa},${yBi} ${xb},${yBo} ${xb},${yT} ${xb+tw},${yT} ${xb+tw},${yBo+tw} ${xa-tw},${yBi+tw}" fill="url(#wConc)" stroke="var(--ink)" stroke-width="1.2"/>
+  <polygon points="${xa},${yM} ${xb},${yM} ${xb},${yBo} ${xa},${yBi}" fill="url(#pGravel)"/>
+  <polygon points="${xa},${yM} ${xa+zz},${yM} ${xa+zz},${yAt(xa+zz)} ${xa},${yBi}" fill="url(#pCoarse)"/>
+  <polygon points="${xb-zz},${yM} ${xb},${yM} ${xb},${yBo} ${xb-zz},${yAt(xb-zz)}" fill="url(#pCoarse)"/>
+  <polygon points="${xa},${yW} ${xb},${yW} ${xb},${yBo} ${xa},${yBi}" fill="var(--water-fill)"/>
+  <line class="s-water" x1="${xa}" y1="${yW}" x2="${xb}" y2="${yW}"/>
+  ${roots}${plants}
+  <line class="s-thin" x1="${xa}" y1="${yM}" x2="${xb}" y2="${yM}" stroke-dasharray="2 3"/>
+  <line x1="${xp0}" y1="${yPipeIn}" x2="${xin}" y2="${yPipeIn}" stroke="var(--ink)" stroke-width="7"/>
+  <line x1="${xp0}" y1="${yPipeIn}" x2="${xin}" y2="${yPipeIn}" stroke="var(--muted)" stroke-width="4"/>
+  <polygon points="${xv-9},${yPipeIn-7} ${xv+9},${yPipeIn+7} ${xv+9},${yPipeIn-7} ${xv-9},${yPipeIn+7}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="${xv}" y1="${yPipeIn}" x2="${xv}" y2="${yPipeIn-16}" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="${xv-7}" y1="${yPipeIn-16}" x2="${xv+7}" y2="${yPipeIn-16}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+  ${arrowHead(xp0+16,yPipeIn,"r")}
+  <text class="s-txt-m" x="${xp0}" y="${yPipeIn-24}">afluente</text>
+  ${arrowHead(xin+10,yPipeIn,"r")}
+  ${flow}
+  <circle cx="${xb-zz/2}" cy="${yBo-7}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="${xb-zz/2}" y1="${yBo-7}" x2="${xb-zz/2}" y2="${yT-22}" stroke="var(--ink)" stroke-width="3"/>
+  <line x1="${xb-zz/2}" y1="${yBo-7}" x2="${xc+14}" y2="${yBo-7}" stroke="var(--ink)" stroke-width="5"/>
+  <line x1="${xb-zz/2}" y1="${yBo-7}" x2="${xc+14}" y2="${yBo-7}" stroke="var(--muted)" stroke-width="2.5"/>
+  <rect x="${xc}" y="${yT-12}" width="${wc}" height="${yBo+tw-yT+12}" fill="url(#wConc)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="${xc+6}" y="${yT-6}" width="${wc-12}" height="${yBo-yT+12}" fill="var(--panel)" stroke="var(--ink)" stroke-width=".8"/>
+  <rect x="${xc+6}" y="${yBo-10}" width="${wc-12}" height="16" fill="var(--water-fill)"/>
+  <line x1="${xc+14}" y1="${yBo-7}" x2="${xc+wc-12}" y2="${yW+(yBo-yW)*0.45}" stroke="var(--muted)" stroke-width="4" stroke-dasharray="4 3" opacity=".7"/>
+  <line x1="${xc+14}" y1="${yBo-7}" x2="${xc+wc-14}" y2="${yW}" stroke="var(--ink)" stroke-width="6" stroke-linecap="butt"/>
+  <line x1="${xc+14}" y1="${yBo-7}" x2="${xc+wc-14}" y2="${yW}" stroke="var(--muted)" stroke-width="3"/>
+  <circle cx="${xc+14}" cy="${yBo-7}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line class="s-dim" x1="${xb}" y1="${yW}" x2="${xc+wc-8}" y2="${yW}" stroke-dasharray="2 3"/>
+  <path d="M${xc+wc-11} ${yW+2} q5 4 4 14" class="s-arrow"/>${arrowHead(xc+wc-7,yW+22,"d")}
+  <line x1="${xc+wc-6}" y1="${yBo-2}" x2="${xc+wc+24}" y2="${yBo-2}" stroke="var(--ink)" stroke-width="5"/>
+  <line class="s-arrow" x1="${xc+wc+26}" y1="${yBo-2}" x2="${xc+wc+44}" y2="${yBo-2}"/>${arrowHead(xc+wc+48,yBo-2,"r")}
+  <text class="s-txt-m" x="${xc+wc+6}" y="${yBo+16}">efluente</text>
+  ${dimV(110,yT,yM,`bL = ${fmt(R.bL)}`,"l")}
+  ${dimV(110,yM,yW,`0,10`,"l")}
+  ${dimV(110,yW,yBi,`p = ${fmt(R.p)}`,"l")}
+  ${dimV(42,yM,yBi,`Hs = ${fmt(R.Hs)}`,"rot")}
+  ${dimV(20,yT,yBi,`H = ${fmt(R.Ht)}`,"rot")}
+  ${R.delta>0?dimV(xc+wc+60,yBi,yBo,`Δ = C·i = ${fmt(R.delta)}`,"r"):""}
+  ${R.delta>0?`<line class="s-dim" x1="${xb-30}" y1="${yBi}" x2="${xc+wc+64}" y2="${yBi}" stroke-dasharray="2 3"/>`:""}
+  ${dimH(xa,xb,yBo+tw+30,`C = ${fmt(R.Cw)} m`)}
+  <text class="s-txt-m" x="${(xa+xb)/2}" y="${(yBi+yBo)/2+tw+14}" text-anchor="middle">i = ${fmt(R.dec*100,1)} %</text>
+  <text class="s-txt-m" x="${xa}" y="${CH-8}">Escala vertical exagerada ≈ ${fmt(vs*R.Cw/(xb-xa),0)}×. Alturas na entrada do leito. Plantas, paredes e tubulações ilustrativas.</text>
+  </svg>`;
+  cut.innerHTML=c;
+  st.innerHTML=[["Área",fmt(R.A)+" m²"],["Comprimento",fmt(R.Cw)+" m"],["Largura",fmt(R.Lw)+" m"],["Altura total",fmt(R.Ht)+" m"],["Volume útil",fmt(R.Vu,2)+" m³"],["TDH",fmt(R.TDH)+" d"]]
+    .map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+}
+
+function renderTS(R){
+  const el=$("dw-ts"), st=$("stamp-ts");
+  if(R.fora){ el.innerHTML=`<p class="pending">${R.foraMsg}</p>`; st.innerHTML=""; return; }
+  if(R.V==null){ el.innerHTML=`<p class="pending">Informe a temperatura do mês mais frio e os demais dados para gerar o tanque séptico.</p>`; st.innerHTML=""; return; }
+  const free=0.30, d=0.10, dz=0.10;          // NBR 17076, A.4: folga ≥ 0,30 m; Ø ilustrativo 100 mm; desnível 0,10 m
+  const W0=820;
+  // ---------- escala única para planta e corte ----------
+  const sc=Math.min(520/R.Lts, 230/(R.H+free), 190/R.Wts);
+  const Lc=R.Lts*sc, Wc=R.Wts*sc, t=Math.max(12,0.15*sc);
+  const xL=150, xR=xL+Lc;
+  const dp=Math.max(7,d*sc), tw=Math.max(8,d*sc);
+  const xo=xR-Math.max(14,0.15*sc), xi=xL+Math.max(14,0.15*sc);
+  const lid=Math.min(0.60*sc, Lc*0.22, Wc*0.8);
+  const xli=Math.max(xi, xL+lid/2+4), xlo=Math.min(xo, xR-lid/2-4);   // tampas dentro do tanque
+  // planta
+  const yP0=44, yPi=yP0+t, yPm=yPi+Wc/2, yPb=yPi+Wc+t, yCut=yPi+Math.min(Wc*0.18,24);
+  // corte
+  const y0=yPb+104;                           // topo da laje no corte
+  const yS=y0+t, yNA=yS+free*sc, yB=yNA+R.H*sc, yBot=yB+t;
+  const yOutBot=yNA+(R.H/3)*sc, yInBot=yOutBot-dz*sc;
+  const yInPipeTop=yNA-dz*sc-dp, yTopDev=Math.max(yS+3, yInPipeTop-0.10*sc);
+  const yEsc=yNA+0.12*R.H*sc, yLodo=yB-0.30*R.H*sc;
+  const xg=xL+Lc*0.5, rg=Math.max(6,0.075*sc), yG=yB-(R.H/3)*sc;   // tubo-guia (NBR 17076, A.5): Ø ≥ 0,15 m, até 2/3 da altura útil
+  const H0=yBot+112;
+  let bub=""; for(let k=0;k<7;k++){ const bx=xL+Lc*(0.58+0.05*(k%4)), by=yLodo-6-14*(k%3); bub+=`<circle cx="${bx}" cy="${by}" r="${2+(k%3)}" fill="none" stroke="var(--muted)" stroke-width=".8"/>`; }
+  const arrows=[0.62,0.7,0.78].map((f,k)=>{const ax=xL+Lc*f, a1=yLodo-34-(k%2)*10, a2=yEsc+8+(k%2)*6; return `<line x1="${ax}" y1="${a1}" x2="${ax}" y2="${a2+8}" stroke="var(--ink)" stroke-width="1"/>${arrowHead(ax,a2,"u")}`;}).join("");
+  const g=`<svg viewBox="0 0 ${W0} ${H0}" role="img" aria-label="Tanque séptico: planta e corte longitudinal, ${fmt(R.Lts)} por ${fmt(R.Wts)} metros, altura útil ${fmt(R.H)} m">
+  <defs><pattern id="pConc" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="var(--line)"/><circle cx="3" cy="4" r=".9" fill="var(--muted)"/><circle cx="9" cy="9" r="1.2" fill="var(--muted)"/><path d="M7 2l1.5 1.5" stroke="var(--muted)" stroke-width=".8"/></pattern>
+  <pattern id="pLid" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/></pattern></defs>
+  <text class="s-txt-b" x="10" y="18">Planta</text>
+  <rect x="${xL-t}" y="${yP0}" width="${Lc+2*t}" height="${Wc+2*t}" fill="url(#pConc)"/>
+  <rect x="${xL}" y="${yPi}" width="${Lc}" height="${Wc}" fill="var(--panel)"/>
+  <rect x="${xL}" y="${yPi}" width="${Lc}" height="${Wc}" fill="var(--gravel)" opacity=".45"/>
+  <rect class="s-line" x="${xL-t}" y="${yP0}" width="${Lc+2*t}" height="${Wc+2*t}"/>
+  <rect class="s-thin" x="${xL}" y="${yPi}" width="${Lc}" height="${Wc}"/>
+  <rect x="${xli-lid/2}" y="${yPm-lid/2}" width="${lid}" height="${lid}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="5 3"/>
+  <rect x="${xlo-lid/2}" y="${yPm-lid/2}" width="${lid}" height="${lid}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="5 3"/>
+  <text class="s-txt-m halo" x="${xli}" y="${yPm-lid/2+13}" text-anchor="middle">PROJ. TAMPA</text>
+  <text class="s-txt-m halo" x="${xlo}" y="${yPm-lid/2+13}" text-anchor="middle">PROJ. TAMPA</text>
+  <rect x="${xL-t-70}" y="${yPm-dp/2}" width="${xi-(xL-t-70)}" height="${dp}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${xo}" y="${yPm-dp/2}" width="${xR+t+70-xo}" height="${dp}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <circle cx="${xi}" cy="${yPm}" r="${tw/2+2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>
+  <circle cx="${xo}" cy="${yPm}" r="${tw/2+2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text class="s-txt-b" x="${xL-t-70}" y="${yPm-dp/2-10}">ENTRADA</text>
+  <text class="s-txt" x="${xL-t-60}" y="${yPm+dp/2+16}">Ø</text>
+  <text class="s-txt-b" x="${xR+t+70}" y="${yPm-dp/2-10}" text-anchor="end">SAÍDA</text>
+  <text class="s-txt" x="${xR+t+58}" y="${yPm+dp/2+16}" text-anchor="end">Ø</text>
+  ${dimH(xL,xR,yPb+20,`L = ${fmt(R.Lts)} m (interno)`)}
+  ${dimV(xL+Lc*0.36,yPi,yPi+Wc,`W = ${fmt(R.Wts)} m`,"rot").replace('class="s-txt"','class="s-txt halo"')}
+  <circle cx="${xg}" cy="${yPm}" r="${rg+2}" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.4"/><circle cx="${xg}" cy="${yPm}" r="${rg-1}" fill="none" stroke="var(--ink)" stroke-width=".8"/>
+  <text class="s-txt-m halo" x="${xg}" y="${yPm+rg+16}" text-anchor="middle">TUBO-GUIA</text>
+  <text class="s-txt-b" x="10" y="${y0-34}">Corte longitudinal</text>
+  <rect x="${xL-t}" y="${y0}" width="${Lc+2*t}" height="${yBot-y0}" fill="url(#pConc)"/>
+  <rect x="${xL}" y="${yS}" width="${Lc}" height="${yB-yS}" fill="var(--panel)"/>
+  <rect x="${xL}" y="${yNA}" width="${Lc}" height="${yB-yNA}" fill="var(--water-fill)"/>
+  <rect x="${xL}" y="${yNA}" width="${Lc}" height="${yEsc-yNA}" fill="var(--gravel)" opacity=".45"/>
+  <path d="M${xL} ${yLodo} q${Lc*0.25} -6 ${Lc*0.5} 0 t${Lc*0.5} 0 V${yB} H${xL}z" fill="var(--gravel-dark)" opacity=".4"/>
+  <line class="s-water" x1="${xL}" y1="${yNA}" x2="${xR}" y2="${yNA}"/>
+  <line x1="${xL}" y1="${yEsc}" x2="${xR}" y2="${yEsc}" stroke="var(--muted)" stroke-width=".8"/>
+  <rect class="s-line" x="${xL-t}" y="${y0}" width="${Lc+2*t}" height="${yBot-y0}"/>
+  <rect class="s-thin" x="${xL}" y="${yS}" width="${Lc}" height="${yB-yS}"/>
+  <rect x="${xli-lid/2}" y="${y0}" width="${lid}" height="${t}" fill="var(--panel)"/><rect x="${xli-lid/2-4}" y="${y0-7}" width="${lid+8}" height="7" fill="url(#pLid)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${xlo-lid/2}" y="${y0}" width="${lid}" height="${t}" fill="var(--panel)"/><rect x="${xlo-lid/2-4}" y="${y0-7}" width="${lid+8}" height="7" fill="url(#pLid)" stroke="var(--ink)" stroke-width="1"/>
+  <text class="s-txt-m" x="${xli}" y="${y0-12}" text-anchor="middle">TAMPA</text>
+  <text class="s-txt-m" x="${xlo}" y="${y0-12}" text-anchor="middle">TAMPA</text>
+  <rect x="${xL-t-70}" y="${yInPipeTop}" width="${xi-(xL-t-70)}" height="${dp}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${xi-tw/2}" y="${yTopDev}" width="${tw}" height="${yInBot-yTopDev}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${xo}" y="${yNA-dp}" width="${xR+t+70-xo}" height="${dp}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <rect x="${xo-tw/2}" y="${yTopDev}" width="${tw}" height="${yOutBot-yTopDev}" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/>
+  <text class="s-txt-b" x="${xL-t-70}" y="${yInPipeTop-10}">ENTRADA</text>
+  <text class="s-txt" x="${xL-t-60}" y="${yInPipeTop+dp+16}">Ø</text>
+  <text class="s-txt-b" x="${xR+t+70}" y="${yNA-dp-10}" text-anchor="end">SAÍDA</text>
+  <text class="s-txt" x="${xR+t+58}" y="${yNA+16}" text-anchor="end">Ø</text>
+  ${bub}${arrows}
+  <rect x="${xg-rg}" y="${y0-6}" width="${2*rg}" height="${yG-(y0-6)}" fill="var(--panel)" fill-opacity=".35" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="${xg-rg-3}" y="${y0-12}" width="${2*rg+6}" height="7" fill="var(--ink)"/>
+  <text class="s-txt-m" x="${xg}" y="${y0-18}" text-anchor="middle">TUBO-GUIA Ø ≥ 150 mm</text>
+  <text class="s-txt-m halo" x="${xg+rg+8}" y="${(yNA+yEsc)/2+4}">ESCUMA</text>
+  <text class="s-txt-m halo" x="${xg-rg-8}" y="${(yEsc+yLodo)/2+4}" text-anchor="end">LÍQUIDO</text>
+  <text class="s-txt-m halo" x="${xg+rg+8}" y="${yB-8}">LODO DIGERIDO</text>
+  <text class="s-txt-m halo" x="${xL+Lc*0.82}" y="${yLodo-48}" text-anchor="middle">desprendimento de gases</text>
+  ${dimV(xL+Lc*0.3,yNA,yB,`h = ${fmt(R.H)} m`,"rot").replace('class="s-txt"','class="s-txt halo"')}
+  ${dimV(xo-tw/2-14,yNA,yOutBot,`h/3 = ${fmt(R.H/3)}`,"l")}
+  ${dimV(xL+Lc*0.3,yS,yNA,`≥ 0,30`,"r")}
+  ${dimV(xL+Lc*0.17,yS,yB,`Hi ≥ ${fmt(R.Hint)} m`,"rot").replace('class="s-txt"','class="s-txt halo"')}
+  ${dimV(xi+tw/2+14,yInPipeTop+dp,yNA,`0,10`,"r")}
+  ${dimV(xg-rg-10,yG,yB,`h/3 = ${fmt(R.H/3)}`,"l")}
+  ${dimH(xL,xR,yBot+20,`L = ${fmt(R.Lts)} m (interno)`)}
+  <rect x="${xL-t}" y="${yBot+42}" width="${Math.min(W0-(xL-t)-10, 600)}" height="56" fill="none" stroke="var(--line)"/>
+  <text class="s-txt-m" x="${xL-t+8}" y="${yBot+58}">h = altura útil · Ø = diâmetro da tubulação · dispositivos de entrada e saída conforme NBR 17076:2024, A.4</text>
+  <text class="s-txt-m" x="${xL-t+8}" y="${yBot+74}">Tubo-guia para remoção do lodo: Ø ≥ 150 mm, prolongado até 2/3 da altura útil (NBR 17076:2024, A.5).</text>
+  <text class="s-txt-m" x="${xL-t+8}" y="${yBot+90}">Espessuras de paredes e laje, diâmetro dos tubos e altura das camadas são ilustrativos.</text>
+  </svg>`;
+  el.innerHTML=g;
+  st.innerHTML=[["Volume útil",fmt(R.V,2)+" m³"],["Comprimento",fmt(R.Lts)+" m"],["Largura",fmt(R.Wts)+" m"],["Profundidade útil",fmt(R.H)+" m"],["Altura interna mín.",fmt(R.Hint)+" m"],["T",fmt(R.T)+" d"],["K",fmt(R.K,0)+" d"]]
+    .map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("");
+}
+
+document.querySelectorAll("#f input").forEach(i=>i.addEventListener("input",calc));
+document.querySelectorAll("#f input[type=radio]").forEach(i=>i.addEventListener("change",calc));
+calc();
+})();
+(function(){
+  const cards=[...document.querySelectorAll(".part")], mks=[...document.querySelectorAll(".mk:not(.mk-etapa)")];
+  function show(id){
+    cards.forEach(c=>c.classList.toggle("on", c.id===id));
+    mks.forEach(m=>m.classList.toggle("on", m.getAttribute("href")==="#"+id));
+    const c=id&&document.getElementById(id);
+    if(c){ c.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+  }
+  mks.forEach(m=>m.addEventListener("click",e=>{
+    e.preventDefault();
+    const id=m.getAttribute("href").slice(1);
+    const open=document.getElementById(id)?.classList.contains("on");
+    show(open?null:id);
+  }));
+  cards.forEach(c=>c.querySelector(".part-close")?.addEventListener("click",()=>show(null)));
+  const h=location.hash.slice(1); if(/^parte-\d+$/.test(h)) show(h);
+})();
+
+
+(function(){
+  const items=[...document.querySelectorAll(".flow li")], mks=[...document.querySelectorAll(".mk-etapa")];
+  function show(id){
+    items.forEach(c=>c.classList.toggle("on", c.id===id));
+    mks.forEach(m=>m.classList.toggle("on", m.getAttribute("href")==="#"+id));
+    const c=id&&document.getElementById(id); if(c) c.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  mks.forEach(m=>m.addEventListener("click",e=>{e.preventDefault(); const id=m.getAttribute("href").slice(1); show(document.getElementById(id)?.classList.contains("on")?null:id);}));
+  items.forEach(c=>c.querySelector(".part-close")?.addEventListener("click",()=>show(null)));
+  const h=location.hash.slice(1); if(/^etapa-[a-d]$/.test(h)) show(h);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
